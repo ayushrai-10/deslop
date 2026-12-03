@@ -121,58 +121,14 @@ html[data-debug="true"] h2 {
   padding: 16px 24px;
 }
 .brand {
-  position: relative;
   display: inline-flex;
   align-items: baseline;
   font-family: "Space Grotesk", var(--sans);
   font-weight: 700;
-  font-size: clamp(28px, 2.9vw, 35px);
+  font-size: clamp(30px, 3.2vw, 38px);
   line-height: 1;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.05em;
   color: var(--ink);
-}
-.brand-de {
-  position: relative;
-  z-index: 1;
-  color: var(--ink);
-}
-.brand-slop {
-  position: relative;
-  z-index: 1;
-  color: var(--ink);
-  padding: 0 3px 0 1px;
-}
-.brand-slop::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.06em;
-  height: 0.42em;
-  border-radius: 4px;
-  background: var(--yellow);
-  z-index: -1;
-  transform-origin: right;
-  transition: transform 0.34s var(--ease-out);
-}
-.brand-slop::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 54%;
-  height: 2.5px;
-  border-radius: 999px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.28s var(--ease-out);
-}
-.brand:hover .brand-slop::before {
-  transform: scaleX(0);
-}
-.brand:hover .brand-slop::after {
-  transform: scaleX(1);
 }
 .brand-mark { width: 26px; height: 26px; flex: none; }
 .bar nav { display: flex; align-items: center; gap: 4px; }
@@ -461,11 +417,7 @@ main.home { flex: 1; width: 100%; }
 }
 .hero .lede b {
   color: var(--ink);
-  font-family: "Space Grotesk", var(--sans);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%);
-  padding: 0 3px;
+  font-weight: 650;
 }
 .hero .actions {
   margin-top: 28px;
