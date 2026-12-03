@@ -161,6 +161,9 @@
       let popTimer = 0;
       bot.addEventListener('click', () => {
         const fixed = bot.classList.toggle('is-fixed');
+        bot.classList.remove('is-popping');
+        void bot.offsetWidth;
+        bot.classList.add('is-popping');
         clearTimeout(popTimer);
         if (fixed) {
           bot.classList.add('show-pop');
@@ -184,6 +187,24 @@
           bot.style.setProperty('--ey', `${((dy / dist) * pull).toFixed(2)}px`);
         }
       }, { passive: true });
+    }
+  }
+
+  /* -------------------------------------------------------------
+     COLORFUL INTERACTIVE SERVICE-SHOWCASE STAGES (HOVER / CLICK)
+     ------------------------------------------------------------- */
+  for (const stage of $$('[data-service-stage]')) {
+    const pills = $$('[data-svc]', stage);
+    const out = $('[data-svc-out]', stage);
+    const activate = (pill) => {
+      pills.forEach((p) => p.classList.toggle('is-on', p === pill));
+      stage.dataset.theme = pill.dataset.svc;
+      if (out && pill.dataset.copyLine) out.textContent = pill.dataset.copyLine;
+    };
+    for (const pill of pills) {
+      pill.addEventListener('pointerenter', () => activate(pill));
+      pill.addEventListener('focus', () => activate(pill));
+      pill.addEventListener('click', () => activate(pill));
     }
   }
 
@@ -731,6 +752,79 @@
         if (!leftPage) showMailFallback(link.href);
       }, 450);
     });
+  }
+
+  const cta = $('.end-sheet .btn.dark');
+  if (cta && fine && !still) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    const line = document.createElementNS(NS, 'path');
+    const head = document.createElementNS(NS, 'path');
+    svg.setAttribute('class', 'aim');
+    svg.setAttribute('aria-hidden', 'true');
+    line.setAttribute('class', 'aim-line');
+    head.setAttribute('class', 'aim-head');
+    svg.append(line, head);
+    document.body.append(svg);
+
+    const REACH = 640, K = 0.14, DAMP = 0.7;
+    const spring = () => ({ x: 0, y: 0, vx: 0, vy: 0 });
+    const pts = { s: spring(), a: spring(), b: spring(), e: spring() };
+    let mx = -1, my = -1, show = 0, frame = 0, fresh = true;
+
+    const pull = (p, x, y) => {
+      if (fresh) { p.x = x; p.y = y; p.vx = p.vy = 0; return; }
+      p.vx = (p.vx + (x - p.x) * K) * DAMP;
+      p.vy = (p.vy + (y - p.y) * K) * DAMP;
+      p.x += p.vx;
+      p.y += p.vy;
+    };
+    const f = (n) => n.toFixed(1);
+
+    const tick = () => {
+      frame = 0;
+      const r = cta.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const inside = mx >= r.left - 8 && mx <= r.right + 8 && my >= r.top - 8 && my <= r.bottom + 8;
+      const d = Math.hypot(mx - cx, my - cy);
+      const edge = Math.hypot(Math.max(r.left - mx, 0, mx - r.right), Math.max(r.top - my, 0, my - r.bottom));
+      const want = (mx < 0 || inside || r.bottom < 0 || r.top > innerHeight)
+        ? 0
+        : Math.max(0, Math.min(1, (REACH - d) / 220, (edge - 36) / 140));
+
+      const side = mx < cx && cx - mx - r.width / 2 > Math.abs(my - cy) * 0.8;
+      const dir = side ? [mx < cx ? 1 : -1, 0] : [0, my < cy ? 1 : -1];
+      const ex = side ? (mx < cx ? r.left - 12 : r.right + 12) : Math.min(Math.max(mx, r.left + 24), r.right - 24);
+      const ey = side ? cy : (my < cy ? r.top - 10 : r.bottom + 10);
+      const span = Math.hypot(ex - mx, ey - my);
+      const reachIn = Math.min(Math.max(span * 0.42, 36), 210);
+      const ax = mx + (ex - mx) * 0.42;
+      const ay = my + Math.min(span * 0.28, 120) * (ey >= my ? 0.4 : 1);
+      const bx = ex - dir[0] * reachIn, by = ey - dir[1] * reachIn;
+      const lx = ax - mx, ly = ay - my, ll = Math.hypot(lx, ly) || 1;
+      pull(pts.s, mx + (lx / ll) * 16, my + (ly / ll) * 16);
+      pull(pts.a, ax, ay);
+      pull(pts.b, bx, by);
+      pull(pts.e, ex, ey);
+      fresh = false;
+      show += (want - show) * 0.16;
+
+      const { s: S, a: A, b: B, e: E } = pts;
+      line.setAttribute('d', `M${f(S.x)} ${f(S.y)}C${f(A.x)} ${f(A.y)} ${f(B.x)} ${f(B.y)} ${f(E.x)} ${f(E.y)}`);
+      const tx = E.x - B.x, ty = E.y - B.y, tl = Math.hypot(tx, ty) || 1;
+      const ux = tx / tl, uy = ty / tl, w = 0.52, h = 12;
+      const wing = (sg) => [E.x - h * (ux * Math.cos(w) + sg * uy * Math.sin(w)), E.y - h * (uy * Math.cos(w) - sg * ux * Math.sin(w))];
+      const [p1, p2] = [wing(1), wing(-1)];
+      head.setAttribute('d', `M${f(p1[0])} ${f(p1[1])}L${f(E.x)} ${f(E.y)}L${f(p2[0])} ${f(p2[1])}`);
+      svg.style.opacity = show.toFixed(3);
+      const moving = Math.abs(S.vx) + Math.abs(S.vy) + Math.abs(E.vx) + Math.abs(E.vy) > 0.05;
+      if (show > 0.01 || want > 0 || moving) frame = requestAnimationFrame(tick);
+      else fresh = true;
+    };
+    const go = () => { frame ||= requestAnimationFrame(tick); };
+    addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; go(); }, { passive: true });
+    addEventListener('scroll', go, { passive: true });
+    document.addEventListener('pointerleave', () => { mx = -1; go(); });
   }
 
   /* -------------------------------------------------------------

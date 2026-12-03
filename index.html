@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-  <link rel="stylesheet" href="styles.css?v=46">
+  <link rel="stylesheet" href="styles.css?v=53">
 </head>
 <body>
 
@@ -44,9 +44,9 @@
       <p class="hint">free audit first · fixed quote · pay only for what we hit</p>
     </section>
 
-    <!-- LIVE AUDIT WORKBENCH (Clean Bright dusk.bot Frame + Peeking Faulty Bots) -->
+    <!-- LIVE AUDIT WORKBENCH (Colorful Interactive Service-Showcase Stage + Peeking Faulty Bots) -->
     <section id="workbench" class="hero-stage" aria-label="Interactive codebase audit">
-      <div class="stage">
+      <div class="stage color-stage" data-service-stage data-theme="bloat">
         <div class="win-wrap">
           <div class="peek">
             <button type="button" class="slopbot" data-slopbot data-tone="#2563eb" aria-label="Click to deslop bot 1" title="click to deslop"></button>
@@ -155,6 +155,16 @@
                 </div>
               </div>
             </div>
+          </div>
+
+          <div class="stage-showcase" role="group" aria-label="Hover to preview deslop services">
+            <div class="stage-pills">
+              <button type="button" class="stage-pill is-on" data-svc="bloat" data-copy-line="we remove copy-pasted helpers &amp; dead files — typically 40–65% fewer lines.">cut bloat</button>
+              <button type="button" class="stage-pill" data-svc="security" data-copy-line="we patch broken auth, leaked keys, SQLi &amp; risky dependencies before launch.">patch security</button>
+              <button type="button" class="stage-pill" data-svc="perf" data-copy-line="we fix slow queries, memory leaks &amp; brittle screens so you ship 3× faster.">speed up app</button>
+              <button type="button" class="stage-pill" data-svc="guardrails" data-copy-line="we install CLAUDE.md, SAST &amp; CI gates so future AI edits stay clean.">lock guardrails</button>
+            </div>
+            <p class="stage-readout" data-svc-out>we remove copy-pasted helpers &amp; dead files — typically 40–65% fewer lines.</p>
           </div>
         </div>
       </div>
@@ -373,8 +383,32 @@
 
     <!-- PRICING -->
     <section id="pricing" class="wrap pricing section-gap" data-reveal>
-      <div class="head">
+      <div class="head split">
         <h2>one week. senior engineers. pay for results.</h2>
+        <div class="seg" data-seg role="group" aria-label="Proportional pay examples">
+          <div class="seg-ind" aria-hidden="true"></div>
+          <button type="button" data-preset="miss" aria-pressed="false">miss target</button>
+          <button type="button" data-preset="hit" aria-pressed="true">hit target</button>
+          <button type="button" data-preset="beat" aria-pressed="false">beat target</button>
+        </div>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-controls">
+          <div class="calc-row">
+            <label for="sl-target"><span>committed reduction target</span><code id="lbl-target">50%</code></label>
+            <input class="calc-range" id="sl-target" type="range" min="20" max="75" value="50" step="5">
+          </div>
+          <div class="calc-row">
+            <label for="sl-actual"><span>actual code reduction delivered</span><code id="lbl-actual">50%</code></label>
+            <input class="calc-range" id="sl-actual" type="range" min="0" max="75" value="50" step="5">
+          </div>
+        </div>
+        <div class="calc-result">
+          <span class="calc-result-label">share of agreed fee you pay</span>
+          <div class="calc-price" id="calc-price">100%</div>
+          <p class="calc-explain" id="calc-explain">100% of the 50% target hit — full agreed fee, zero surprises.</p>
+        </div>
       </div>
 
       <div class="plans">
@@ -522,15 +556,19 @@
 
     <div class="grid-line" aria-hidden="true"></div>
 
-    <!-- CLEAN EDITORIAL CLOSING CTA SHEET -->
+    <!-- CLOSING CTA SHEET (Solid Sky Blue + Interactive Outcome Pills + Spring Arrow) -->
     <section id="contact" class="wrap section-gap" data-reveal>
-      <div class="end-sheet">
-        <div class="end-watermark" aria-hidden="true">deslop</div>
+      <div class="end-sheet color-stage" data-service-stage data-theme="audit">
         <div class="end-inner">
+          <div class="end-pills" role="group" aria-label="Hover to explore how we work">
+            <button type="button" class="end-pill is-on" data-svc="audit" data-copy-line="free 24h codebase &amp; security audit — honest verdict, zero commitment.">free 24h audit</button>
+            <button type="button" class="end-pill" data-svc="sprint" data-copy-line="one focused week with senior engineers — full refactor, security pass &amp; QA.">1-week senior sprint</button>
+            <button type="button" class="end-pill" data-svc="results" data-copy-line="pay strictly in proportion to the reduction target we hit + 14-day warranty.">pay for results</button>
+          </div>
           <h2>bring your repo.</h2>
-          <p>kill 99.99% slopcode. real engineers, no forms—email us for a free codebase &amp; security analysis.</p>
+          <p data-svc-out>free 24h codebase &amp; security audit — honest verdict, zero commitment.</p>
           <div class="actions">
-            <a class="btn light next" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">email tech@kiksstudios.com</a>
+            <a class="btn dark next" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">email tech@kiksstudios.com</a>
             <button type="button" class="btn end-ghost" data-copy="tech@kiksstudios.com">copy email</button>
           </div>
         </div>
@@ -546,6 +584,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=46"></script>
+  <script src="app.js?v=53"></script>
 </body>
 </html>
