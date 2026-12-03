@@ -1,6 +1,6 @@
-# slopfix
+# deslop — kill 99.99% slopcode
 
-Interactive, anti-slop landing page for a group of senior engineers who refactor, audit, and harden vibecoded codebases.
+Interactive website for a group of senior engineers who refactor, audit, and harden AI-generated codebases.
 
 ## Live Site
 

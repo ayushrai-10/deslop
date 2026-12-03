@@ -5,7 +5,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-  function once(el, fn, threshold = 0.4) {
+  function once(el, fn, threshold = 0.14) {
     if (!el || !('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver((es) => {
       if (es.some((e) => e.isIntersecting)) {
@@ -17,124 +17,71 @@
   }
 
   /* -------------------------------------------------------------
-     1. INTERACTIVE HERO WORKBENCH (Live scc Codebase De-Slopper)
+     1. LIVE AUDIT WORKBENCH (Zero-code, customer-friendly impact view)
      ------------------------------------------------------------- */
   const BASE_LOC = 100400;
   const findings = [
     {
       id: 'security',
-      title: 'auth bypass & raw SQL injection',
-      short: 'auth-bypass + SQLi',
-      path: 'src/api/adminSearch.ts',
+      title: 'security & access holes',
+      short: 'security & auth',
+      sub: 'admin access & exposed keys',
       cut: 11300,
       fixed: false,
-      desc: 'AI-generated endpoints skipped role verification and interpolated user input straight into raw SQL—plus leaked a service key in client config.',
-      chips: ['RBAC enforced', 'parameterized SQL', 'secret rotated + SAST'],
-      before: [
-        { ln: '01', cls: 'del', txt: '// src/api/adminSearch.ts — NO role check, raw SQLi' },
-        { ln: '02', cls: 'del', txt: 'export async function GET(req: Request) {' },
-        { ln: '03', cls: 'del', txt: '  const q = new URL(req.url).searchParams.get("q");' },
-        { ln: '04', cls: 'del', txt: '  // BUG: any logged-in user can query all tenants' },
-        { ln: '05', cls: 'del', txt: '  const rows = await db.raw(`SELECT * FROM users WHERE email LIKE \'%${q}%\'`);' },
-        { ln: '06', cls: 'del', txt: '  return Response.json({ rows, key: process.env.NEXT_PUBLIC_ADMIN_KEY });' },
-        { ln: '07', cls: 'del', txt: '}' }
-      ],
-      after: [
-        { ln: '01', cls: 'add', txt: '// src/api/adminSearch.ts — audited & hardened' },
-        { ln: '02', cls: 'add', txt: 'export async function GET(req: Request) {' },
-        { ln: '03', cls: 'add', txt: '  await requireRole(req, "admin");' },
-        { ln: '04', cls: 'add', txt: '  const q = SearchSchema.parse(new URL(req.url).searchParams.get("q"));' },
-        { ln: '05', cls: 'add', txt: '  const rows = await db.select(safeUserCols).from(users).where(ilike(users.email, `%${q}%`));' },
-        { ln: '06', cls: 'add', txt: '  return Response.json({ rows });' },
-        { ln: '07', cls: 'add', txt: '}' }
-      ]
+      desc: 'AI-generated pages often skip permission checks and accidentally leak private keys or leave search inputs open to attacks.',
+      beforeTitle: 'open admin access & leaked keys',
+      beforeText: 'Any logged-in user could query other customers’ data, and an admin secret key was shipped in the browser.',
+      afterTitle: 'locked down & audited',
+      afterText: 'Strict role checks on every route, safe database queries, rotated secrets, and automated security checks on every update.',
+      pills: ['0 critical vulnerabilities', 'strict role checks', 'secrets secured']
     },
     {
       id: 'dates',
-      title: '14 duplicated date formatters',
-      short: 'date-formatters (×14)',
-      path: 'src/utils/date*.ts',
+      title: '14 copies of the same logic',
+      short: 'duplicated code',
+      sub: '14× copy-pasted helpers',
       cut: 18400,
       fixed: false,
-      desc: 'Each new feature generated a fresh date helper—14 incompatible copies with different timezone bugs.',
-      chips: ['14 files → 1 module', '0 timezone bugs', 'verified via QA #08'],
-      before: [
-        { ln: '01', cls: 'del', txt: '// src/utils/formatDateV3Final.ts (copy 11 of 14)' },
-        { ln: '02', cls: 'del', txt: 'export function formatDateSafe(d: any, tz?: string) {' },
-        { ln: '03', cls: 'del', txt: '  if (!d) return "N/A";' },
-        { ln: '04', cls: 'del', txt: '  const dt = typeof d === "string" ? new Date(d + "Z") : d;' },
-        { ln: '05', cls: 'del', txt: '  return `${dt.getMonth()+1}/${dt.getDate()}/${dt.getFullYear()}`;' },
-        { ln: '06', cls: 'del', txt: '}' },
-        { ln: '07', cls: 'note', txt: '// ... plus 13 more copies across /components and /api ...' }
-      ],
-      after: [
-        { ln: '01', cls: 'add', txt: '// src/lib/date.ts — single source of truth' },
-        { ln: '02', cls: 'add', txt: 'const fmt = new Intl.DateTimeFormat("en-US", {' },
-        { ln: '03', cls: 'add', txt: '  dateStyle: "medium", timeZone: "UTC"' },
-        { ln: '04', cls: 'add', txt: '});' },
-        { ln: '05', cls: 'add', txt: 'export const formatDate = (d: Date | string) => fmt.format(new Date(d));' }
-      ]
+      desc: 'When an AI loses track of a growing project, it rewrites the same helpers over and over—each with slightly different bugs.',
+      beforeTitle: '14 separate date & billing helpers',
+      beforeText: 'Fixing one timezone or pricing bug meant hunting down 14 copies scattered across the app—and missing 2 every time.',
+      afterTitle: '1 clean source of truth',
+      afterText: 'All 14 copies collapsed into one reliable module. Every screen stays consistent and future edits take minutes.',
+      pills: ['14 copies → 1', '-18,400 lines cut', 'consistent everywhere']
     },
     {
       id: 'framework',
-      title: 'hand-rolled state framework',
-      short: 'custom-mini-redux.ts',
-      path: 'src/lib/customStore.ts',
+      title: 'fragile custom architecture',
+      short: 'hand-rolled bloat',
+      sub: 'custom state & memory leaks',
       cut: 21200,
       fixed: false,
-      desc: '21,200 lines of custom event-bus and caching boilerplate that leaks memory on route changes.',
-      chips: ['replaced with standard lib', 'memory leak fixed', 'readable in 2 min'],
-      before: [
-        { ln: '01', cls: 'del', txt: '// src/lib/customMiniRedux.ts (4,890 lines)' },
-        { ln: '02', cls: 'del', txt: 'class GlobalMegaBus extends EventTarget {' },
-        { ln: '03', cls: 'del', txt: '  private _cache = new Map<string, any>();' },
-        { ln: '04', cls: 'del', txt: '  dispatchSyncOrAsync(type: string, payload: unknown) {' },
-        { ln: '05', cls: 'del', txt: '    window.__APP_STATE_BACKUP__ = JSON.stringify(this._cache);' },
-        { ln: '06', cls: 'del', txt: '  }' },
-        { ln: '07', cls: 'del', txt: '}' }
-      ],
-      after: [
-        { ln: '01', cls: 'add', txt: '// src/store/session.ts — clean standard store' },
-        { ln: '02', cls: 'add', txt: 'import { create } from "zustand";' },
-        { ln: '03', cls: 'add', txt: 'export const useSession = create<SessionState>((set) => ({' },
-        { ln: '04', cls: 'add', txt: '  user: null, setUser: (user) => set({ user }), clear: () => set({ user: null })' },
-        { ln: '05', cls: 'add', txt: '}));' }
-      ]
+      desc: 'Instead of using proven tools, AI agents often invent thousands of lines of custom plumbing that slow the app down.',
+      beforeTitle: '21,200 lines of custom plumbing',
+      beforeText: 'Pages slowed down over time from memory leaks, and new engineers needed weeks just to understand how data flowed.',
+      afterTitle: 'proven standard foundation',
+      afterText: 'Replaced with a clean, industry-standard library. Faster load times, zero memory leaks, easy for any engineer to extend.',
+      pills: ['memory leaks gone', '-21,200 lines cut', 'faster app speed']
     },
     {
       id: 'api',
-      title: 'copy-pasted API clients & N+1 loops',
-      short: 'fetch-wrappers (×27)',
-      path: 'src/api/*.ts',
+      title: 'slow & brittle data fetching',
+      short: 'brittle integrations',
+      sub: '27 separate wrappers',
       cut: 14900,
       fixed: false,
-      desc: '27 endpoints re-implemented auth headers, retries, and N+1 loops. Fixing one token bug meant editing 27 files.',
-      chips: ['27 wrappers → 1 client', 'N+1 eliminated', 'typed errors'],
-      before: [
-        { ln: '01', cls: 'del', txt: '// src/api/fetchInvoicesCopy2.ts' },
-        { ln: '02', cls: 'del', txt: 'export async function getInvoicesWithRetry(id: string) {' },
-        { ln: '03', cls: 'del', txt: '  for (let i = 0; i < 3; i++) {' },
-        { ln: '04', cls: 'del', txt: '    const token = localStorage.getItem("tok") || "";' },
-        { ln: '05', cls: 'del', txt: '    const res = await fetch(`/api/inv/${id}`, { headers: { Authorization: token } });' },
-        { ln: '06', cls: 'del', txt: '    if (res.ok) return await res.json();' },
-        { ln: '07', cls: 'del', txt: '  }' },
-        { ln: '08', cls: 'del', txt: '}' }
-      ],
-      after: [
-        { ln: '01', cls: 'add', txt: '// src/api/client.ts — shared typed transport' },
-        { ln: '02', cls: 'add', txt: 'export async function api<T>(path: string, init?: RequestInit): Promise<T> {' },
-        { ln: '03', cls: 'add', txt: '  const res = await fetchWithAuth(path, init);' },
-        { ln: '04', cls: 'add', txt: '  if (!res.ok) throw new ApiError(res.status, await res.text());' },
-        { ln: '05', cls: 'add', txt: '  return res.json() as Promise<T>;' },
-        { ln: '06', cls: 'add', txt: '}' },
-        { ln: '07', cls: 'add', txt: 'export const getInvoices = (id: string) => api<Invoice[]>(`/api/inv/${id}`);' }
-      ]
+      desc: '27 separate screens each handled logins, retries, and errors differently—so adding one feature routinely broke two others.',
+      beforeTitle: '27 fragile data connectors',
+      beforeText: 'A single login or API update broke random screens across the app and caused slow, repeated database calls.',
+      afterTitle: '1 unified, reliable layer',
+      afterText: 'One shared layer handles logins, retries, and errors cleanly—so your team can ship new features 3× faster.',
+      pills: ['27 wrappers → 1', '3× faster shipping', 'zero broken screens']
     }
   ];
 
   let activeId = findings[0].id;
   let displayedLoc = BASE_LOC;
-  let locAnimFrame = 0;
+  let locFrame = 0;
 
   const tabsEl = $('#wb-tabs');
   const locEl = $('#wb-loc');
@@ -142,17 +89,14 @@
   const barEl = $('#wb-bar');
   const targetEl = $('#wb-target');
   const titleEl = $('#wb-title');
-  const pathEl = $('#wb-path');
   const descEl = $('#wb-desc');
-  const codeEl = $('#wb-code');
-  const fileLabelEl = $('#wb-file-label');
-  const deltaEl = $('#wb-delta');
-  const chipsEl = $('#wb-chips');
+  const impactEl = $('#wb-impact');
+  const pillsEl = $('#wb-pills');
   const toggleBtn = $('#wb-toggle');
   const allBtn = $('#wb-all');
 
   function animateLoc(to) {
-    cancelAnimationFrame(locAnimFrame);
+    cancelAnimationFrame(locFrame);
     if (still) {
       displayedLoc = to;
       locEl.textContent = displayedLoc.toLocaleString();
@@ -160,15 +104,15 @@
     }
     const from = displayedLoc;
     const start = performance.now();
-    const dur = 480;
+    const dur = 440;
     const step = (now) => {
       const t = Math.min(1, (now - start) / dur);
       const ease = 1 - Math.pow(1 - t, 3);
       displayedLoc = Math.round(from + (to - from) * ease);
       locEl.textContent = displayedLoc.toLocaleString();
-      if (t < 1) locAnimFrame = requestAnimationFrame(step);
+      if (t < 1) locFrame = requestAnimationFrame(step);
     };
-    locAnimFrame = requestAnimationFrame(step);
+    locFrame = requestAnimationFrame(step);
   }
 
   function renderWorkbench() {
@@ -182,10 +126,9 @@
     barEl.style.width = `${Math.max(8, (currentLoc / BASE_LOC) * 100)}%`;
     barEl.classList.toggle('clean', pctCut >= 50);
     targetEl.textContent = allFixed
-      ? `target hit! 100,400 → ${currentLoc.toLocaleString()} lines (-${pctCut}%)`
-      : `target: 35,000 lines (-65%)`;
-
-    allBtn.textContent = allFixed ? 'reset repo' : 'de-slop all';
+      ? `100,400 → ${currentLoc.toLocaleString()} (-${pctCut}%)`
+      : `target: 35,000 (-65%)`;
+    allBtn.textContent = allFixed ? 'reset' : 'deslop all';
 
     tabsEl.innerHTML = findings.map((f) => `
       <li>
@@ -193,33 +136,51 @@
           aria-selected="${f.id === activeId}" data-wb-id="${f.id}">
           <b>${f.short}</b>
           <span class="wb-badge">${f.fixed ? 'clean' : '-' + (f.cut / 1000).toFixed(1) + 'k'}</span>
-          <small>${f.path}</small>
+          <small>${f.sub}</small>
         </button>
       </li>
     `).join('');
 
     const cur = findings.find((f) => f.id === activeId);
     titleEl.textContent = cur.title;
-    pathEl.textContent = cur.path;
     descEl.textContent = cur.desc;
-
-    toggleBtn.textContent = cur.fixed ? '✓ de-slopped (undo)' : 'de-slop this module';
+    toggleBtn.textContent = cur.fixed ? '✓ fixed' : 'fix this';
     toggleBtn.classList.toggle('is-fixed', cur.fixed);
 
-    fileLabelEl.textContent = cur.fixed ? 'after — senior refactor' : 'before — vibecoded sprawl';
-    deltaEl.textContent = cur.fixed
-      ? `-${cur.cut.toLocaleString()} lines removed`
-      : `potential cut: -${cur.cut.toLocaleString()} lines`;
+    if (impactEl) {
+      impactEl.innerHTML = `
+        <div class="impact-card is-before ${cur.fixed ? 'dim' : 'active'}">
+          <span class="impact-tag">before · ai slop</span>
+          <b>${cur.beforeTitle}</b>
+          <p>${cur.beforeText}</p>
+        </div>
+        <div class="impact-card is-after ${cur.fixed ? 'active' : 'dim'}">
+          <span class="impact-tag">after · 1 week with deslop</span>
+          <b>${cur.afterTitle}</b>
+          <p>${cur.afterText}</p>
+        </div>
+      `;
+      impactEl.classList.remove('flash');
+      void impactEl.offsetWidth;
+      impactEl.classList.add('flash');
+    }
 
-    const lines = cur.fixed ? cur.after : cur.before;
-    codeEl.innerHTML = lines.map((l) => `
-      <div class="code-line ${l.cls}"><span class="ln">${l.ln}</span><span>${l.txt.replace(/</g, '&lt;')}</span></div>
-    `).join('');
-    codeEl.classList.remove('flash');
-    void codeEl.offsetWidth;
-    codeEl.classList.add('flash');
+    if (pillsEl) {
+      pillsEl.innerHTML = cur.pills.map((p) =>
+        `<span class="impact-pill ${cur.fixed ? 'ok' : ''}">${cur.fixed ? '✓ ' : ''}${p}</span>`
+      ).join('');
+    }
+  }
 
-    chipsEl.innerHTML = cur.chips.map((c) => `<span>${c}</span>`).join('');
+  function cheerPeekBots() {
+    if (still) return;
+    $$('.peek .px-guy').forEach((bot, i) => {
+      setTimeout(() => {
+        bot.classList.remove('cheer');
+        void bot.offsetWidth;
+        bot.classList.add('cheer');
+      }, i * 85);
+    });
   }
 
   tabsEl?.addEventListener('click', (e) => {
@@ -228,23 +189,65 @@
     activeId = btn.dataset.wbId;
     renderWorkbench();
   });
-
   toggleBtn?.addEventListener('click', () => {
     const cur = findings.find((f) => f.id === activeId);
     cur.fixed = !cur.fixed;
     renderWorkbench();
+    if (cur.fixed) cheerPeekBots();
   });
-
   allBtn?.addEventListener('click', () => {
     const allFixed = findings.every((f) => f.fixed);
     findings.forEach((f) => { f.fixed = !allFixed; });
     renderWorkbench();
+    if (!allFixed) cheerPeekBots();
   });
-
   if (tabsEl) renderWorkbench();
 
   /* -------------------------------------------------------------
-     2. DRAGGABLE SPRING STICKERS (inspired by dusk.bot)
+     2. RAUNO-STYLE HORIZONTAL SCROLL RAIL (Drag + Buttons + Progress)
+     ------------------------------------------------------------- */
+  const track = $('#rail-track');
+  const prog = $('#rail-prog');
+  if (track) {
+    const updateProg = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const pct = max > 0 ? Math.min(100, Math.max(18, (track.scrollLeft / max) * 100)) : 100;
+      if (prog) prog.style.width = `${pct.toFixed(1)}%`;
+    };
+    track.addEventListener('scroll', updateProg, { passive: true });
+    addEventListener('resize', updateProg, { passive: true });
+    updateProg();
+
+    $('#rail-prev')?.addEventListener('click', () => {
+      track.scrollBy({ left: -360, behavior: 'smooth' });
+    });
+    $('#rail-next')?.addEventListener('click', () => {
+      track.scrollBy({ left: 360, behavior: 'smooth' });
+    });
+
+    // Pointer drag-to-scroll
+    let down = false, startX = 0, startLeft = 0;
+    track.addEventListener('pointerdown', (e) => {
+      down = true;
+      startX = e.clientX;
+      startLeft = track.scrollLeft;
+      track.classList.add('dragging');
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      track.scrollLeft = startLeft - (e.clientX - startX);
+    });
+    const endDrag = () => {
+      down = false;
+      track.classList.remove('dragging');
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+  }
+
+  /* -------------------------------------------------------------
+     3. DRAGGABLE SPRING STICKERS & POKEABLE PIXEL ENGINEERS
      ------------------------------------------------------------- */
   if (!still) {
     for (const el of $$('[data-sticker]')) {
@@ -260,8 +263,7 @@
       });
       el.addEventListener('pointermove', (e) => {
         if (e.pointerId !== id) return;
-        const dx = e.clientX - sx;
-        const dy = e.clientY - sy;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
         const rot = Math.max(-18, Math.min(18, dx / 10)).toFixed(1);
         el.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(1.08)`;
       });
@@ -269,7 +271,7 @@
         if (id === null) return;
         id = null;
         el.classList.remove('held');
-        el.style.transition = 'transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1)';
+        el.style.transition = 'transform 0.6s cubic-bezier(0.3, 1.55, 0.5, 1)';
         el.style.transform = '';
       };
       el.addEventListener('pointerup', drop);
@@ -277,8 +279,26 @@
     }
   }
 
+  for (const guy of $$('[data-poke]')) {
+    guy.addEventListener('click', () => {
+      guy.classList.remove('hop');
+      void guy.offsetWidth;
+      guy.classList.add('hop');
+    });
+  }
+
+  const faqGuy = $('#faq-guy');
+  for (const det of $$('.qs details')) {
+    det.addEventListener('toggle', () => {
+      if (!det.open || !faqGuy) return;
+      faqGuy.classList.remove('hop');
+      void faqGuy.offsetWidth;
+      faqGuy.classList.add('hop');
+    });
+  }
+
   /* -------------------------------------------------------------
-     3. "TAKE THE MOUSE" SCANNER CARD
+     4. SCANNER CARD, GUARDRAILS, EDITABLE QA & PR REACTION
      ------------------------------------------------------------- */
   const scanView = $('[data-play="scan"]');
   if (scanView) {
@@ -294,6 +314,7 @@
       take.setAttribute('aria-pressed', String(held));
       take.textContent = held ? 'give it back' : 'take the mouse';
       scanView.style.cursor = held ? 'none' : '';
+      ptr.classList.remove('glide');
       ptr.classList.toggle('on', held);
       if (!held) hot(rows[0]);
     });
@@ -307,17 +328,14 @@
     });
   }
 
-  /* -------------------------------------------------------------
-     4. GUARDRAILS TOGGLE SWITCHES
-     ------------------------------------------------------------- */
   const guardList = $('#guard-list');
   const guardStatus = $('#guard-status');
   if (guardList && guardStatus) {
     const updateGuards = () => {
       const toggles = $$('.toggle', guardList);
       const onCount = toggles.filter((t) => t.getAttribute('aria-checked') === 'true').length;
-      guardStatus.innerHTML = `<i></i>${onCount} / ${toggles.length} active`;
-      guardStatus.style.background = onCount <= 1 ? '#ffe4e2' : '#e3f6ea';
+      guardStatus.textContent = `${onCount} / ${toggles.length} active`;
+      guardStatus.style.background = onCount <= 1 ? 'var(--t-rose)' : 'var(--t-mint)';
       guardStatus.style.color = onCount <= 1 ? '#b5241b' : '#0d7a43';
     };
     guardList.addEventListener('click', (e) => {
@@ -330,102 +348,40 @@
     });
   }
 
-  /* -------------------------------------------------------------
-     5. EDITABLE QA NOTEBOOK
-     ------------------------------------------------------------- */
   const note = $('[data-note]');
   if (note) {
     const original = note.textContent;
     note.contentEditable = 'true';
     note.setAttribute('role', 'textbox');
-    note.setAttribute('aria-label', 'Editable QA checklist item');
     note.spellcheck = false;
-
-    note.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        note.blur();
-      }
-    });
-    note.addEventListener('input', () => {
-      $('[data-note-foot]').textContent = 'edited by you · added to safety net';
-    });
-    note.addEventListener('blur', () => {
-      if (!note.textContent.trim()) note.textContent = original;
-    });
+    note.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); note.blur(); } });
+    note.addEventListener('input', () => { $('[data-note-foot]').textContent = 'edited by you'; });
+    note.addEventListener('blur', () => { if (!note.textContent.trim()) note.textContent = original; });
     $('[data-edit]')?.addEventListener('click', () => {
       note.focus();
       const sel = getSelection();
       sel.selectAllChildren(note);
       sel.collapseToEnd();
     });
-
     if (!still) {
       once(note, async () => {
         for (let i = 1; i <= original.length; i++) {
           if (document.activeElement === note) return;
           note.textContent = original.slice(0, i);
-          await wait(34);
+          await wait(30);
         }
-      }, 0.8);
+      }, 0.7);
     }
   }
 
-  /* -------------------------------------------------------------
-     6. CHANNEL REACTION & POKEABLE PIXEL ENGINEERS
-     ------------------------------------------------------------- */
   const reactBtn = $('[data-react]');
-  if (reactBtn) {
-    reactBtn.addEventListener('click', () => {
-      const voted = reactBtn.classList.toggle('voted');
-      const countEl = $('[data-count]', reactBtn);
-      countEl.textContent = voted ? '4' : '3';
-    });
-  }
-
-  for (const guy of $$('[data-poke]')) {
-    guy.addEventListener('click', () => {
-      guy.classList.remove('hop');
-      void guy.offsetWidth;
-      guy.classList.add('hop');
-    });
-  }
-
-  // FAQ mascot reacts when you open a question
-  const faqGuy = $('#faq-guy');
-  const faqNote = $('#faq-note');
-  const faqNotes = [
-    'security + clean code, both covered',
-    'counted strictly by scc, zero code golf',
-    'senior engineers read every line',
-    'you keep everything we ship'
-  ];
-  let faqIdx = 0;
-  for (const det of $$('.qs details')) {
-    det.addEventListener('toggle', () => {
-      if (!det.open || !faqGuy) return;
-      faqGuy.classList.remove('hop');
-      void faqGuy.offsetWidth;
-      faqGuy.classList.add('hop');
-      if (faqNote) {
-        faqNote.textContent = faqNotes[faqIdx % faqNotes.length];
-        faqIdx++;
-      }
-    });
-  }
-
-  /* -------------------------------------------------------------
-     7. TILTED TAPE PAUSE / RESUME
-     ------------------------------------------------------------- */
-  const tape = $('#tape');
-  const tapePause = $('#tape-pause');
-  tapePause?.addEventListener('click', () => {
-    const paused = tape.classList.toggle('paused');
-    tapePause.textContent = paused ? 'resume tape' : 'pause tape';
+  reactBtn?.addEventListener('click', () => {
+    const voted = reactBtn.classList.toggle('voted');
+    $('[data-count]', reactBtn).textContent = voted ? '4' : '3';
   });
 
   /* -------------------------------------------------------------
-     8. PROPORTIONAL PAY CALCULATOR + SPRINGY SEGMENTED PILL
+     5. SILKY SMOOTH PROPORTIONAL PAY CALCULATOR + PRESET GLIDE
      ------------------------------------------------------------- */
   const slTarget = $('#sl-target');
   const slActual = $('#sl-actual');
@@ -435,6 +391,8 @@
   const calcExplain = $('#calc-explain');
   const seg = $('[data-seg]');
 
+  let shownPct = 100, priceFrame = 0, sliderFrame = 0;
+
   function placeSeg() {
     if (!seg) return;
     const ind = $('.seg-ind', seg);
@@ -443,38 +401,22 @@
     ind.style.clipPath = `inset(${active.offsetTop}px ${seg.clientWidth - active.offsetLeft - active.offsetWidth}px ${seg.clientHeight - active.offsetTop - active.offsetHeight}px ${active.offsetLeft}px round 999px)`;
   }
 
-  let shownPrice = 10000;
-  let priceFrame = 0;
-  let sliderFrame = 0;
-
   function setSliderFill(input) {
-    const min = Number(input.min);
-    const max = Number(input.max);
-    const val = Number(input.value);
-    const pct = ((val - min) / (max - min)) * 100;
+    const pct = ((Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min))) * 100;
     input.style.setProperty('--fill', `${pct.toFixed(2)}%`);
   }
 
-  function animatePrice(to) {
+  function animatePct(to) {
     cancelAnimationFrame(priceFrame);
-    if (still) {
-      shownPrice = to;
-      calcPrice.textContent = `$${to.toLocaleString()}`;
-      return;
-    }
-    const from = shownPrice;
-    const start = performance.now();
-    const dur = 260;
+    if (still) { shownPct = to; calcPrice.textContent = `${to}%`; return; }
+    const from = shownPct, start = performance.now(), dur = 220;
     const step = (now) => {
       const t = Math.min(1, (now - start) / dur);
       const ease = 1 - Math.pow(1 - t, 3);
-      shownPrice = Math.round((from + (to - from) * ease) / 50) * 50;
-      calcPrice.textContent = `$${shownPrice.toLocaleString()}`;
+      shownPct = Math.round(from + (to - from) * ease);
+      calcPrice.textContent = `${shownPct}%`;
       if (t < 1) priceFrame = requestAnimationFrame(step);
-      else {
-        shownPrice = to;
-        calcPrice.textContent = `$${to.toLocaleString()}`;
-      }
+      else { shownPct = to; calcPrice.textContent = `${to}%`; }
     };
     priceFrame = requestAnimationFrame(step);
   }
@@ -483,46 +425,23 @@
     if (!slTarget || !slActual) return;
     setSliderFill(slTarget);
     setSliderFill(slActual);
-
-    const target = Number(slTarget.value);
-    const actual = Number(slActual.value);
+    const target = Number(slTarget.value), actual = Number(slActual.value);
     lblTarget.textContent = `${target}%`;
     lblActual.textContent = `${actual}%`;
+    const payPct = Math.min(100, Math.round((actual / target) * 100));
+    if (instant) { shownPct = payPct; calcPrice.textContent = `${payPct}%`; }
+    else animatePct(payPct);
 
-    const ratio = Math.min(1, actual / target);
-    const price = Math.round((ratio * 10000) / 100) * 100;
-    const pctOfTarget = Math.round((actual / target) * 100);
-
-    if (instant) {
-      shownPrice = price;
-      calcPrice.textContent = `$${price.toLocaleString()}`;
-    } else {
-      animatePrice(price);
-    }
-
-    if (actual === 0) {
-      calcExplain.textContent = `0% delivered means you pay $0. we only get paid when the codebase actually shrinks.`;
-    } else if (actual < target) {
-      calcExplain.textContent = `promised ${target}% and delivered ${actual}%? that’s ${pctOfTarget}% of the target, so you pay $${price.toLocaleString()}.`;
-    } else if (actual === target) {
-      calcExplain.textContent = `we hit 100% of the committed ${target}% reduction target — full price ($10,000), zero surprises.`;
-    } else {
-      calcExplain.textContent = `we beat the ${target}% target with ${actual}% reduction — still capped at $10,000 flat.`;
-    }
+    if (actual === 0) calcExplain.textContent = '0% delivered means you pay nothing.';
+    else if (actual < target) calcExplain.textContent = `promised ${target}% and delivered ${actual}% — you pay only ${payPct}% of the agreed fee.`;
+    else if (actual === target) calcExplain.textContent = `100% of the ${target}% target hit — full agreed fee, zero surprises.`;
+    else calcExplain.textContent = `beat the ${target}% target with ${actual}% — still capped at 100% of the agreed fee.`;
   }
 
   function glideSliders(toTarget, toActual) {
     cancelAnimationFrame(sliderFrame);
-    if (still) {
-      slTarget.value = toTarget;
-      slActual.value = toActual;
-      updateCalculator(true);
-      return;
-    }
-    const fromT = Number(slTarget.value);
-    const fromA = Number(slActual.value);
-    const start = performance.now();
-    const dur = 360;
+    if (still) { slTarget.value = toTarget; slActual.value = toActual; updateCalculator(true); return; }
+    const fromT = Number(slTarget.value), fromA = Number(slActual.value), start = performance.now(), dur = 360;
     const tick = (now) => {
       const t = Math.min(1, (now - start) / dur);
       const ease = 1 - Math.pow(1 - t, 3);
@@ -542,38 +461,70 @@
       if (!btn) return;
       $$('button', seg).forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       placeSeg();
-      const preset = btn.dataset.preset;
-      if (preset === 'miss') glideSliders(50, 20);
-      if (preset === 'hit') glideSliders(50, 50);
-      if (preset === 'beat') glideSliders(50, 65);
+      if (btn.dataset.preset === 'miss') glideSliders(50, 20);
+      if (btn.dataset.preset === 'hit') glideSliders(50, 50);
+      if (btn.dataset.preset === 'beat') glideSliders(50, 65);
     });
   }
-
   slTarget?.addEventListener('input', () => { cancelAnimationFrame(sliderFrame); updateCalculator(false); });
   slActual?.addEventListener('input', () => { cancelAnimationFrame(sliderFrame); updateCalculator(false); });
   updateCalculator(true);
 
   /* -------------------------------------------------------------
-     9. COPY EMAIL BUTTON
+     6. COPY EMAIL + SMART MAILTO FALLBACK (GMAIL WEB / COPY) + SPRING ARROW
      ------------------------------------------------------------- */
   for (const b of $$('[data-copy]')) {
     b.addEventListener('click', async () => {
       const label = b.dataset.label || (b.dataset.label = b.textContent);
-      try {
-        await navigator.clipboard.writeText(b.dataset.copy);
-        b.textContent = `copied ${b.dataset.copy}`;
-      } catch {
-        b.textContent = b.dataset.copy;
-      }
-      setTimeout(() => { b.textContent = label; }, 1800);
+      try { await navigator.clipboard.writeText(b.dataset.copy); } catch {}
+      b.textContent = `copied ${b.dataset.copy}`;
+      setTimeout(() => { b.textContent = label; }, 1600);
     });
   }
 
-  /* -------------------------------------------------------------
-     10. SPRING-ANIMATED DASHED SVG POINTER ARROW TO CLOSING CTA
-         (signature dusk.bot flourish)
-     ------------------------------------------------------------- */
-  const cta = $('.end .btn.dark');
+  // If clicking a mailto: link doesn't open a desktop mail app, offer 1-click Gmail Web compose + copy
+  let mailToast = null;
+  function showMailFallback(href) {
+    const u = new URL(href);
+    const to = u.pathname;
+    const su = u.searchParams.get('subject') || '';
+    const body = u.searchParams.get('body') || '';
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
+
+    if (!mailToast) {
+      mailToast = document.createElement('div');
+      mailToast.className = 'mail-toast';
+      mailToast.setAttribute('role', 'status');
+      document.body.append(mailToast);
+    }
+    mailToast.innerHTML = `
+      <span>no mail app opened?</span>
+      <a class="mt-gmail" href="${gmailUrl}" target="_blank" rel="noopener">open in Gmail</a>
+      <button type="button" class="mt-copy">copy email</button>
+      <button type="button" class="mt-close" aria-label="Dismiss">×</button>
+    `;
+    $('.mt-copy', mailToast).addEventListener('click', async (e) => {
+      try { await navigator.clipboard.writeText(to); } catch {}
+      e.target.textContent = 'copied!';
+      setTimeout(() => { e.target.textContent = 'copy email'; }, 1400);
+    });
+    $('.mt-close', mailToast).addEventListener('click', () => mailToast.classList.remove('open'));
+    requestAnimationFrame(() => mailToast.classList.add('open'));
+  }
+
+  for (const link of $$('a[href^="mailto:"]')) {
+    link.addEventListener('click', () => {
+      let leftPage = false;
+      const onBlur = () => { leftPage = true; };
+      addEventListener('blur', onBlur, { once: true });
+      setTimeout(() => {
+        removeEventListener('blur', onBlur);
+        if (!leftPage) showMailFallback(link.href);
+      }, 450);
+    });
+  }
+
+  const cta = $('.end-sheet .btn.dark');
   if (cta && fine && !still) {
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
@@ -586,7 +537,7 @@
     svg.append(line, head);
     document.body.append(svg);
 
-    const REACH = 680, K = 0.14, DAMP = 0.7;
+    const REACH = 640, K = 0.14, DAMP = 0.7;
     const spring = () => ({ x: 0, y: 0, vx: 0, vy: 0 });
     const pts = { s: spring(), a: spring(), b: spring(), e: spring() };
     let mx = -1, my = -1, show = 0, frame = 0, fresh = true;
@@ -603,53 +554,43 @@
     const tick = () => {
       frame = 0;
       const r = cta.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       const inside = mx >= r.left - 8 && mx <= r.right + 8 && my >= r.top - 8 && my <= r.bottom + 8;
       const d = Math.hypot(mx - cx, my - cy);
       const edge = Math.hypot(Math.max(r.left - mx, 0, mx - r.right), Math.max(r.top - my, 0, my - r.bottom));
       const want = (mx < 0 || inside || r.bottom < 0 || r.top > innerHeight)
         ? 0
-        : Math.max(0, Math.min(1, (REACH - d) / 220, (edge - 36) / 150));
+        : Math.max(0, Math.min(1, (REACH - d) / 220, (edge - 36) / 140));
 
       const side = mx < cx && cx - mx - r.width / 2 > Math.abs(my - cy) * 0.8;
       const dir = side ? [mx < cx ? 1 : -1, 0] : [0, my < cy ? 1 : -1];
       const ex = side ? (mx < cx ? r.left - 12 : r.right + 12) : Math.min(Math.max(mx, r.left + 24), r.right - 24);
       const ey = side ? cy : (my < cy ? r.top - 10 : r.bottom + 10);
       const span = Math.hypot(ex - mx, ey - my);
-      const reachIn = Math.min(Math.max(span * 0.42, 36), 220);
-
+      const reachIn = Math.min(Math.max(span * 0.42, 36), 210);
       const ax = mx + (ex - mx) * 0.42;
-      const ay = my + Math.min(span * 0.28, 130) * (ey >= my ? 0.4 : 1);
-      const bx = ex - dir[0] * reachIn;
-      const by = ey - dir[1] * reachIn;
-
+      const ay = my + Math.min(span * 0.28, 120) * (ey >= my ? 0.4 : 1);
+      const bx = ex - dir[0] * reachIn, by = ey - dir[1] * reachIn;
       const lx = ax - mx, ly = ay - my, ll = Math.hypot(lx, ly) || 1;
       pull(pts.s, mx + (lx / ll) * 16, my + (ly / ll) * 16);
       pull(pts.a, ax, ay);
       pull(pts.b, bx, by);
       pull(pts.e, ex, ey);
       fresh = false;
-
       show += (want - show) * 0.16;
+
       const { s: S, a: A, b: B, e: E } = pts;
       line.setAttribute('d', `M${f(S.x)} ${f(S.y)}C${f(A.x)} ${f(A.y)} ${f(B.x)} ${f(B.y)} ${f(E.x)} ${f(E.y)}`);
-
       const tx = E.x - B.x, ty = E.y - B.y, tl = Math.hypot(tx, ty) || 1;
       const ux = tx / tl, uy = ty / tl, w = 0.52, h = 12;
-      const wing = (sg) => [
-        E.x - h * (ux * Math.cos(w) + sg * uy * Math.sin(w)),
-        E.y - h * (uy * Math.cos(w) - sg * ux * Math.sin(w))
-      ];
+      const wing = (sg) => [E.x - h * (ux * Math.cos(w) + sg * uy * Math.sin(w)), E.y - h * (uy * Math.cos(w) - sg * ux * Math.sin(w))];
       const [p1, p2] = [wing(1), wing(-1)];
       head.setAttribute('d', `M${f(p1[0])} ${f(p1[1])}L${f(E.x)} ${f(E.y)}L${f(p2[0])} ${f(p2[1])}`);
       svg.style.opacity = show.toFixed(3);
-
       const moving = Math.abs(S.vx) + Math.abs(S.vy) + Math.abs(E.vx) + Math.abs(E.vy) > 0.05;
       if (show > 0.01 || want > 0 || moving) frame = requestAnimationFrame(tick);
       else fresh = true;
     };
-
     const go = () => { frame ||= requestAnimationFrame(tick); };
     addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; go(); }, { passive: true });
     addEventListener('scroll', go, { passive: true });
@@ -657,287 +598,86 @@
   }
 
   /* -------------------------------------------------------------
-     11. HERO INTERACTIVE TABBED CLI COMMAND BAR (Hermes-inspired)
+     7. FLOATING DOCK SCROLL-SPY
      ------------------------------------------------------------- */
-  const cliBar = $('#cli-bar');
-  if (cliBar) {
-    const cliData = {
-      scc: {
-        cmd: 'scc --no-cocomo --exclude-dir node_modules .',
-        out: [
-          'analyzing 412 files (non-blank, non-comment)...',
-          '<span class="warn">⚠ TypeScript: 100,400 lines (14× duplicated utils found)</span>',
-          '<span class="ok">✓ slopfix target: 34,600 lines (-65.5%) · 1 week · $10,000 max</span>'
-        ]
-      },
-      sec: {
-        cmd: 'slopfix-audit --security --auth --secrets .',
-        out: [
-          'scanning routes, SQL queries, env files & dependencies...',
-          '<span class="bad">✗ CRITICAL: auth bypass in src/api/adminSearch.ts + raw SQLi</span>',
-          '<span class="warn">⚠ HIGH: 2 hardcoded keys in client bundle · 4 CVE deps</span>',
-          '<span class="ok">✓ all findings patched + SAST CI gate added in week 1</span>'
-        ]
-      },
-      ci: {
-        cmd: 'cat CLAUDE.md && gh workflow list --repo ./app',
-        out: [
-          '<span class="ok">✓ CLAUDE.md: canonical modules & auth rules mapped</span>',
-          '<span class="ok">✓ CI: scc-budget.yml · sast-secrets.yml · knip-deadcode.yml</span>',
-          'guardrails active — slop & regressions blocked on every PR.'
-        ]
-      }
-    };
-
-    let activeCli = 'scc';
-    let runToken = 0;
-    const cmdEl = $('#cli-cmd');
-    const outEl = $('#cli-out');
-    const copyEl = $('#cli-copy');
-    const runEl = $('#cli-run');
-
-    cliBar.addEventListener('click', (e) => {
-      const tab = e.target.closest('[data-cli]');
-      if (!tab) return;
-      activeCli = tab.dataset.cli;
-      $$('[data-cli]', cliBar).forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-      cmdEl.textContent = cliData[activeCli].cmd;
-      outEl.classList.remove('open');
-      outEl.innerHTML = '';
-    });
-
-    copyEl?.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(cliData[activeCli].cmd);
-        copyEl.textContent = 'copied';
-      } catch {
-        copyEl.textContent = 'copied';
-      }
-      setTimeout(() => { copyEl.textContent = 'copy'; }, 1400);
-    });
-
-    runEl?.addEventListener('click', async () => {
-      const token = ++runToken;
-      const lines = cliData[activeCli].out;
-      outEl.classList.add('open');
-      outEl.innerHTML = '';
-      for (const line of lines) {
-        if (token !== runToken) return;
-        outEl.innerHTML += (outEl.innerHTML ? '\n' : '') + line;
-        if (!still) await wait(210);
-      }
-    });
-  }
-
-  /* -------------------------------------------------------------
-     12. INTERACTIVE FILTERABLE AUDIT MATRIX
-     ------------------------------------------------------------- */
-  const matrix = $('#matrix');
-  if (matrix) {
-    const rows = $$('tbody tr', matrix);
-    const countEl = $('#matrix-count');
-    matrix.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-filter]');
-      if (!btn) return;
-      const f = btn.dataset.filter;
-      $$('[data-filter]', matrix).forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      let shown = 0;
-      for (const r of rows) {
-        const match = f === 'all' || r.dataset.cat === f;
-        r.hidden = !match;
-        if (match) shown++;
-      }
-      countEl.textContent = `showing ${shown} of ${rows.length} checks`;
-    });
-  }
-
-  /* -------------------------------------------------------------
-     13. SUBTLE PIXEL CURSOR TRAIL & CLICK BURST (Hermes-inspired,
-         light-mode pastel palette, auto-idles when pointer stops)
-     ------------------------------------------------------------- */
-  const canvas = $('#cursor-canvas');
-  if (canvas && fine && !still) {
-    const ctx = canvas.getContext('2d');
-    const colors = ['#2f7bf2', '#fb7c01', '#10a760', '#8d5cf0', '#ff5c9d'];
-    const particles = [];
-    let raf = 0;
-    let lastX = -999, lastY = -999;
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(innerWidth * dpr);
-      canvas.height = Math.floor(innerHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-    addEventListener('resize', resize, { passive: true });
-
-    const spawn = (x, y, burst = false) => {
-      const n = burst ? 7 : 1;
-      for (let i = 0; i < n; i++) {
-        const angle = burst ? (Math.PI * 2 * i) / n + Math.random() * 0.4 : Math.random() * Math.PI * 2;
-        const speed = burst ? 1.4 + Math.random() * 1.8 : 0.25 + Math.random() * 0.45;
-        particles.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - (burst ? 0.5 : 0.2),
-          size: burst ? 5 : 4,
-          life: 1,
-          decay: burst ? 0.032 : 0.045,
-          color: colors[(Math.random() * colors.length) | 0]
-        });
-      }
-      if (!raf) raf = requestAnimationFrame(loop);
-    };
-
-    const loop = () => {
-      raf = 0;
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.025;
-        p.life -= p.decay;
-        if (p.life <= 0) {
-          particles.splice(i, 1);
-          continue;
+  const dockLinks = $$('[data-dock]');
+  if (dockLinks.length && 'IntersectionObserver' in window) {
+    const map = new Map(dockLinks.map((a) => [a.dataset.dock, a]));
+    const spy = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          dockLinks.forEach((a) => a.classList.remove('is-active'));
+          map.get(entry.target.id)?.classList.add('is-active');
         }
-        ctx.globalAlpha = p.life * 0.65;
-        ctx.fillStyle = p.color;
-        ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
       }
-      ctx.globalAlpha = 1;
-      if (particles.length) raf = requestAnimationFrame(loop);
-    };
-
-    addEventListener('pointermove', (e) => {
-      if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 22) return;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      spawn(e.clientX, e.clientY, false);
-    }, { passive: true });
-
-    addEventListener('pointerdown', (e) => {
-      spawn(e.clientX, e.clientY, true);
-    }, { passive: true });
-  }
-
-  /* -------------------------------------------------------------
-     14. SCROLL REVEAL, SECTION CHOREOGRAPHY & SUBTLE PARALLAX
-     ------------------------------------------------------------- */
-  const revealEls = $$('[data-reveal]');
-  if (revealEls.length) {
-    if (still || !('IntersectionObserver' in window)) {
-      revealEls.forEach((el) => el.classList.add('in'));
-    } else {
-      const io = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            io.unobserve(entry.target);
-          }
-        }
-      }, { threshold: 0.12 });
-      revealEls.forEach((el) => io.observe(el));
+    }, { rootMargin: '-35% 0px -50% 0px' });
+    for (const id of map.keys()) {
+      const sec = document.getElementById(id);
+      if (sec) spy.observe(sec);
     }
   }
 
-  // Choreographed entrance for Live Audit (#workbench), What We Do (#what), How (#how), Team (#team)
-  const choreoTargets = $$('.hero-stage, .what-sec, .px-how, .team-sec');
+  /* -------------------------------------------------------------
+     8. SCROLL REVEALS & SECTION CHOREOGRAPHY
+     ------------------------------------------------------------- */
+  const revealEls = $$('[data-reveal]');
+  if (still || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      }
+    }, { threshold: 0.12 });
+    revealEls.forEach((el) => io.observe(el));
+  }
+
+  const choreoTargets = $$('.hero-stage, .what-sec, .team-sec');
   if (still || !('IntersectionObserver' in window)) {
     choreoTargets.forEach((el) => el.classList.add('is-in'));
   } else {
     for (const sec of choreoTargets) {
       once(sec, () => {
         sec.classList.add('is-in');
-
-        // On-theme live micro-animations when entering "What We Do"
         if (sec.id === 'what') {
-          // 1) Guardrails cascade-flip ON one by one
-          const gList = $('#guard-list');
-          const gStatus = $('#guard-status');
+          const gList = $('#guard-list'), gStatus = $('#guard-status');
           if (gList && gStatus) {
             const toggles = $$('.toggle', gList);
-            toggles.forEach((t) => {
-              t.setAttribute('aria-checked', 'false');
-              t.closest('li').classList.add('is-off');
-            });
-            gStatus.innerHTML = `<i></i>0 / ${toggles.length} active`;
+            toggles.forEach((t) => { t.setAttribute('aria-checked', 'false'); t.closest('li').classList.add('is-off'); });
+            gStatus.textContent = `0 / ${toggles.length} active`;
             toggles.forEach((t, idx) => {
               setTimeout(() => {
                 t.setAttribute('aria-checked', 'true');
                 t.closest('li').classList.remove('is-off');
                 const onCount = toggles.filter((x) => x.getAttribute('aria-checked') === 'true').length;
-                gStatus.innerHTML = `<i></i>${onCount} / ${toggles.length} active`;
-                gStatus.style.background = '#e3f6ea';
-                gStatus.style.color = '#0d7a43';
-              }, 380 + idx * 140);
+                gStatus.textContent = `${onCount} / ${toggles.length} active`;
+              }, 340 + idx * 140);
             });
           }
 
-          // 2) Auditor pointer auto-glides across the 3 flagged files once
           const sv = $('[data-play="scan"]');
           if (sv) {
-            const ptr = $('.ptr', sv);
-            const rows = $$('.scan-list li', sv);
-            const takeBtn = $('[data-take]', sv);
+            const ptr = $('.ptr', sv), rows = $$('.scan-list li', sv), takeBtn = $('[data-take]', sv);
             const glideTo = (row) => {
               if (takeBtn.getAttribute('aria-pressed') === 'true') return;
-              const b = sv.getBoundingClientRect();
-              const r = row.getBoundingClientRect();
-              ptr.style.transform = `translate(${r.left - b.left + r.width * 0.58}px, ${r.top - b.top + r.height * 0.5}px)`;
+              const b = sv.getBoundingClientRect(), r = row.getBoundingClientRect();
+              ptr.style.transform = `translate(${r.left - b.left + r.width * 0.56}px, ${r.top - b.top + r.height * 0.5}px)`;
               rows.forEach((x) => x.classList.toggle('hot', x === row));
             };
             (async () => {
-              await wait(450);
+              await wait(420);
               if (takeBtn.getAttribute('aria-pressed') === 'true') return;
               ptr.classList.add('on', 'glide');
               for (const idx of [0, 1, 2, 0]) {
                 if (takeBtn.getAttribute('aria-pressed') === 'true') break;
                 glideTo(rows[idx]);
-                await wait(620);
+                await wait(600);
               }
-              if (takeBtn.getAttribute('aria-pressed') !== 'true') {
-                ptr.classList.remove('on', 'glide');
-              }
+              if (takeBtn.getAttribute('aria-pressed') !== 'true') ptr.classList.remove('on', 'glide');
             })();
           }
         }
-      }, 0.16);
-    }
-  }
-
-  if (fine && !still) {
-    // Subtle scroll parallax on the hero stage window
-    const stageWin = $('.stage .win-wrap');
-    if (stageWin) {
-      let pFrame = 0;
-      const onScroll = () => {
-        if (pFrame) return;
-        pFrame = requestAnimationFrame(() => {
-          pFrame = 0;
-          const r = stageWin.getBoundingClientRect();
-          const prog = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
-          stageWin.style.transform = `translateY(${(prog * -14).toFixed(1)}px)`;
-        });
-      };
-      addEventListener('scroll', onScroll, { passive: true });
-    }
-
-    // Subtle pointer tilt on stepped pixel cards
-    for (const card of $$('.px-card, .team-member')) {
-      card.classList.add('tilt-card');
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `translateY(-4px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.transform = '';
-      });
+      }, 0.14);
     }
   }
 })();
