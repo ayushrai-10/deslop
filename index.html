@@ -7,50 +7,11 @@
   <meta name="description" content="Kill 99.99% slopcode. A group of senior engineers who refactor, audit, and harden AI-generated codebases.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Pixelify+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=44">
 </head>
 <body>
-
-  <!-- Pixel engineer sprites -->
-  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
-    <defs>
-      <symbol id="guy-maciej" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <rect x="4" y="2" width="8" height="2" fill="#2563eb"/>
-        <rect x="3" y="4" width="10" height="7" fill="#2563eb"/>
-        <rect x="2" y="6" width="1" height="3" fill="#2563eb"/>
-        <rect x="13" y="6" width="1" height="3" fill="#2563eb"/>
-        <rect x="5" y="6" width="2" height="2" fill="#fff"/>
-        <rect x="9" y="6" width="2" height="2" fill="#fff"/>
-        <rect x="6" y="7" width="1" height="1" fill="#131316"/>
-        <rect x="10" y="7" width="1" height="1" fill="#131316"/>
-        <rect x="4" y="11" width="3" height="3" fill="#1d4ed8"/>
-        <rect x="9" y="11" width="3" height="3" fill="#1d4ed8"/>
-      </symbol>
-      <symbol id="guy-kuba" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <rect x="3" y="2" width="10" height="2" fill="#ff6b1a"/>
-        <rect x="2" y="4" width="12" height="7" fill="#ff6b1a"/>
-        <rect x="4" y="6" width="3" height="2" fill="#fff"/>
-        <rect x="9" y="6" width="3" height="2" fill="#fff"/>
-        <rect x="5" y="7" width="1" height="1" fill="#131316"/>
-        <rect x="10" y="7" width="1" height="1" fill="#131316"/>
-        <rect x="6" y="9" width="4" height="1" fill="#131316"/>
-        <rect x="4" y="11" width="3" height="3" fill="#d9540c"/>
-        <rect x="9" y="11" width="3" height="3" fill="#d9540c"/>
-      </symbol>
-      <symbol id="guy-krzysztof" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <rect x="4" y="1" width="8" height="2" fill="#16b364"/>
-        <rect x="3" y="3" width="10" height="8" fill="#16b364"/>
-        <rect x="5" y="5" width="2" height="2" fill="#fff"/>
-        <rect x="9" y="5" width="2" height="2" fill="#fff"/>
-        <rect x="5" y="6" width="1" height="1" fill="#131316"/>
-        <rect x="9" y="6" width="1" height="1" fill="#131316"/>
-        <rect x="6" y="9" width="4" height="1" fill="#0d7a43"/>
-        <rect x="4" y="11" width="3" height="3" fill="#0d8c4d"/>
-        <rect x="9" y="11" width="3" height="3" fill="#0d8c4d"/>
-      </symbol>
-    </defs>
-  </svg>
 
   <header class="bar">
     <div class="bar-in">
@@ -63,44 +24,112 @@
 
   <main id="top" class="home">
 
-    <!-- HERO -->
-    <section class="hero">
-      <h1>
-        kill 99.99%
-        <svg class="h-mark px-guy" data-poke viewBox="0 0 16 16" aria-label="deslop engineer"><use href="#guy-kuba"/></svg>
-        slopcode
-      </h1>
+    <!-- HERO (Left headline + Right Hermes-style scroll-parallax bacteria art plate) -->
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <h1>
+          kill 99.99%
+          <span class="virus-wrap">
+            <img class="h-mark hero-real-virus" id="hero-virus" src="img/virus-emerald.png" alt="slopcode bacteria" width="110" height="110">
+          </span>
+          slopcode
+        </h1>
 
-      <p class="lede">
-        <b>deslop</b> is a group of senior engineers who refactor, audit, and secure vibecoded codebases—in one focused week.
-      </p>
+        <p class="lede">
+          <b>deslop</b> is a group of senior engineers who refactor, audit, and secure vibecoded codebases—in one focused week.
+        </p>
 
-      <div class="actions">
-        <a class="btn dark next" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">free repo analysis</a>
-        <a class="btn" href="#workbench">see live audit</a>
+        <div class="actions">
+          <a class="btn dark next" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">free repo analysis</a>
+          <a class="btn" href="#workbench">see live audit</a>
+        </div>
+
+        <p class="hint">free audit first · fixed quote · pay only for what we hit</p>
       </div>
 
-      <p class="hint">free audit first · fixed quote · pay only for what we hit</p>
+      <div class="hero-plate" id="hero-plate" aria-hidden="true">
+        <img class="hero-plate-img" id="hero-parallax-img" src="img/bacteria-backdrop.jpg" alt="">
+        <div class="hero-plate-vignette"></div>
+      </div>
     </section>
 
-    <!-- LIVE AUDIT WORKBENCH -->
-    <section id="workbench" class="hero-stage" aria-label="Interactive codebase refactor demo">
-      <div class="stage">
+    <!-- LIVE AUDIT WORKBENCH (Maximalistic Cobalt Halftone Bacteria Backdrop + Interactive Parallax) -->
+    <section id="workbench" class="hero-stage" aria-label="Interactive codebase audit">
+      <div class="stage" data-grid-stage>
+        <img class="stage-art" src="img/bacteria-backdrop.jpg" alt="" aria-hidden="true">
+        <div class="stage-fade" aria-hidden="true"></div>
+        <canvas class="stage-canvas" aria-hidden="true"></canvas>
         <div class="win-wrap">
-          <div class="peek" aria-hidden="true">
-            <svg class="px-guy" data-poke viewBox="0 0 16 16"><use href="#guy-maciej"/></svg>
-            <svg class="px-guy" data-poke viewBox="0 0 16 16"><use href="#guy-kuba"/></svg>
-            <svg class="px-guy" data-poke viewBox="0 0 16 16"><use href="#guy-krzysztof"/></svg>
-          </div>
-
           <div class="win">
             <div class="win-bar">
               <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
               <div class="win-title">deslop-audit</div>
-              <div class="win-title">scc</div>
+              <div class="win-tabs" role="tablist" aria-label="Audit mode">
+                <button type="button" class="win-tab" role="tab" aria-selected="true" data-mode="live">check your repo</button>
+                <button type="button" class="win-tab" role="tab" aria-selected="false" data-mode="demo">before &amp; after</button>
+              </div>
             </div>
 
-            <div class="wb">
+            <!-- Mode 1: Meaningful Live GitHub Audit -->
+            <div class="gh-panel" id="panel-live">
+              <form class="gh-form" id="gh-form">
+                <div class="gh-input-wrap">
+                  <i data-lucide="github" class="ic"></i>
+                  <input type="text" id="gh-input" class="gh-input" placeholder="paste any public github repo (e.g. owner/repo)" autocomplete="off" spellcheck="false">
+                </div>
+                <button type="submit" class="btn dark gh-submit" id="gh-submit">
+                  <i data-lucide="search" class="ic"></i>
+                  <span>run audit</span>
+                </button>
+              </form>
+
+              <div class="gh-presets">
+                <span>try:</span>
+                <button type="button" class="gh-chip" data-repo="ayushrai-10/slopfix">ayushrai-10/slopfix</button>
+                <button type="button" class="gh-chip" data-repo="shadcn-ui/ui">shadcn-ui/ui</button>
+                <button type="button" class="gh-chip" data-repo="calcom/cal.com">calcom/cal.com</button>
+              </div>
+
+              <div class="gh-status" id="gh-status" aria-live="polite"></div>
+
+              <div class="gh-result" id="gh-result">
+                <div class="gh-repo-head">
+                  <div>
+                    <b id="gh-name">see what a 1-week deslop covers for your repo</b>
+                    <p id="gh-desc">paste a public github link above to inspect your stack, estimated codebase size, and a plain-english cleanup plan.</p>
+                  </div>
+                  <a class="btn dark next" id="gh-email-cta" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">request free audit</a>
+                </div>
+
+                <div class="gh-metrics" id="gh-metrics">
+                  <div class="gh-stat spotlight">
+                    <i data-lucide="code-2" class="ic"></i>
+                    <span class="gh-stat-lbl">tech stack</span>
+                    <b id="gh-lang">—</b>
+                  </div>
+                  <div class="gh-stat spotlight">
+                    <i data-lucide="file-code" class="ic"></i>
+                    <span class="gh-stat-lbl">estimated size</span>
+                    <b id="gh-size">—</b>
+                  </div>
+                  <div class="gh-stat spotlight">
+                    <i data-lucide="scissors" class="ic"></i>
+                    <span class="gh-stat-lbl">expected bloat cut</span>
+                    <b id="gh-cut">—</b>
+                  </div>
+                  <div class="gh-stat spotlight">
+                    <i data-lucide="clock" class="ic"></i>
+                    <span class="gh-stat-lbl">turnaround</span>
+                    <b id="gh-time">24h audit · 1 wk fix</b>
+                  </div>
+                </div>
+
+                <div class="gh-findings" id="gh-findings" hidden></div>
+              </div>
+            </div>
+
+            <!-- Mode 2: Interactive Before / After Sample Audit -->
+            <div class="wb" id="panel-demo" hidden>
               <aside class="wb-side">
                 <ul class="wb-list" role="tablist" aria-label="Audit findings" id="wb-tabs"></ul>
 
@@ -153,63 +182,59 @@
       </div>
 
       <div class="rail-track" id="rail-track">
-        <article class="rail-card c-yellow">
+        <article class="rail-card spotlight">
           <div>
-            <span class="rail-num">01 / BLOAT</span>
-            <h3>collapse duplication</h3>
-            <p>fourteen date formatters become one. hand-rolled frameworks become clean standard libraries.</p>
+            <div class="rail-top">
+              <div class="card-ic"><i data-lucide="scissors"></i></div>
+              <span class="rail-num">01</span>
+            </div>
+            <h3>cut copy-paste bloat</h3>
+            <p>we remove duplicated code and dead files so your app is lean and easy to change.</p>
           </div>
           <div class="rail-foot">
-            <span>scc verified</span>
-            <span>-40% to -65% LOC</span>
+            <span>smaller codebase</span>
           </div>
         </article>
 
-        <article class="rail-card c-rose">
+        <article class="rail-card spotlight">
           <div>
-            <span class="rail-num">02 / SECURITY</span>
-            <h3>security audits &amp; fixes</h3>
-            <p>we hunt down auth bypasses, IDOR, SQLi/XSS, leaked API keys, and vulnerable dependencies.</p>
+            <div class="rail-top">
+              <div class="card-ic"><i data-lucide="shield-check"></i></div>
+              <span class="rail-num">02</span>
+            </div>
+            <h3>fix security holes</h3>
+            <p>we patch broken logins, leaked keys, and hidden vulnerabilities before launch.</p>
           </div>
           <div class="rail-foot">
-            <span>appsec review</span>
-            <span>0 criticals</span>
+            <span>safe for users</span>
           </div>
         </article>
 
-        <article class="rail-card c-sky">
+        <article class="rail-card spotlight">
           <div>
-            <span class="rail-num">03 / ACCESS</span>
-            <h3>auth &amp; permissions</h3>
-            <p>every admin route, tenant boundary, and RLS policy audited and locked down with strict middleware.</p>
+            <div class="rail-top">
+              <div class="card-ic"><i data-lucide="gauge"></i></div>
+              <span class="rail-num">03</span>
+            </div>
+            <h3>make it fast &amp; stable</h3>
+            <p>we fix slow screens, memory leaks, and fragile logic that breaks on every update.</p>
           </div>
           <div class="rail-foot">
-            <span>RBAC matrix</span>
-            <span>tested end-to-end</span>
+            <span>ship 3× faster</span>
           </div>
         </article>
 
-        <article class="rail-card c-mint">
+        <article class="rail-card spotlight">
           <div>
-            <span class="rail-num">04 / PERFORMANCE</span>
-            <h3>leaks &amp; N+1 queries</h3>
-            <p>we eliminate runaway database loops, memory leaks, and race conditions AI agents silently introduce.</p>
+            <div class="rail-top">
+              <div class="card-ic"><i data-lucide="lock"></i></div>
+              <span class="rail-num">04</span>
+            </div>
+            <h3>keep slop out</h3>
+            <p>we set up clear rules and automatic checks so future AI edits stay clean.</p>
           </div>
           <div class="rail-foot">
-            <span>production ready</span>
-            <span>steady p95</span>
-          </div>
-        </article>
-
-        <article class="rail-card c-lilac">
-          <div>
-            <span class="rail-num">05 / GUARDRAILS</span>
-            <h3>CLAUDE.md &amp; CI gates</h3>
-            <p>architecture map, lint rules, SAST secret scanning, and CI line budgets so slop never returns.</p>
-          </div>
-          <div class="rail-foot">
-            <span>you keep it all</span>
-            <span>14d warranty</span>
+            <span>14-day warranty</span>
           </div>
         </article>
       </div>
@@ -244,22 +269,26 @@
       </div>
 
       <div class="moments">
-        <article class="moment">
+        <article class="moment spotlight">
+          <div class="card-ic"><i data-lucide="shield-alert"></i></div>
           <h3>free code &amp; security audit</h3>
           <p>we map duplication, auth flaws, exposed secrets, and dead code—then give you an honest yes or no.</p>
         </article>
 
-        <article class="moment">
+        <article class="moment spotlight">
+          <div class="card-ic"><i data-lucide="lock"></i></div>
           <h3>guardrails that stick</h3>
           <p>you keep CLAUDE.md, lint rules, SAST scans, and CI gates so slop and vulnerabilities stay out.</p>
         </article>
 
-        <article class="moment">
+        <article class="moment spotlight">
+          <div class="card-ic"><i data-lucide="check-circle-2"></i></div>
           <h3>screen-by-screen QA safety net</h3>
           <p>we write out every screen, endpoint, and auth check with you before touching code.</p>
         </article>
 
-        <article class="moment">
+        <article class="moment spotlight">
+          <div class="card-ic"><i data-lucide="git-pull-request"></i></div>
           <h3>agents on a short leash</h3>
           <p>we use Claude Code too—reviewed by senior engineers on every diff. the agent doesn’t get a vote.</p>
         </article>
@@ -344,11 +373,9 @@
       </div>
 
       <ul class="team-grid">
-        <li class="team-member">
+        <li class="team-member spotlight">
           <div class="member-top">
-            <div class="member-avatar">
-              <svg class="px-guy" data-poke width="34" height="34" viewBox="0 0 16 16"><use href="#guy-maciej"/></svg>
-            </div>
+            <div class="member-avatar"><i data-lucide="layers"></i></div>
             <div>
               <b>Architecture &amp; Refactor</b>
               <span>Staff Systems Engineers</span>
@@ -357,11 +384,9 @@
           <p>unwinds duplicated modules, replaces brittle hand-rolled frameworks, and sets your reduction target.</p>
         </li>
 
-        <li class="team-member">
+        <li class="team-member spotlight">
           <div class="member-top">
-            <div class="member-avatar">
-              <svg class="px-guy" data-poke width="34" height="34" viewBox="0 0 16 16"><use href="#guy-kuba"/></svg>
-            </div>
+            <div class="member-avatar"><i data-lucide="shield-check"></i></div>
             <div>
               <b>Security &amp; Vulnerabilities</b>
               <span>AppSec Specialists</span>
@@ -370,11 +395,9 @@
           <p>audits auth, access control, SQLi/XSS, leaked secrets, and vulnerable dependencies—then patches them cleanly.</p>
         </li>
 
-        <li class="team-member">
+        <li class="team-member spotlight">
           <div class="member-top">
-            <div class="member-avatar">
-              <svg class="px-guy" data-poke width="34" height="34" viewBox="0 0 16 16"><use href="#guy-krzysztof"/></svg>
-            </div>
+            <div class="member-avatar"><i data-lucide="zap"></i></div>
             <div>
               <b>Perf &amp; CI Guardrails</b>
               <span>Production Engineers</span>
@@ -392,7 +415,6 @@
       <div class="faq-side">
         <h2>questions.</h2>
         <p>straight answers. no sales funnel.</p>
-        <svg class="px-guy" id="faq-guy" data-poke width="62" height="62" viewBox="0 0 16 16"><use href="#guy-krzysztof"/></svg>
       </div>
 
       <div class="qs">
@@ -425,14 +447,20 @@
 
     <div class="grid-line" aria-hidden="true"></div>
 
-    <!-- BRIGHT RAUNO-STYLE CLOSING CTA SHEET -->
+    <!-- INTERACTIVE CLOSING CTA SHEET (Nous-inspired Cobalt Halftone Bacteria + Oversized Watermark) -->
     <section id="contact" class="wrap section-gap" data-reveal>
-      <div class="end-sheet">
-        <h2>bring your repo.</h2>
-        <p>kill 99.99% slopcode. real engineers, no forms—email us for a free codebase &amp; security analysis.</p>
-        <div class="actions">
-          <a class="btn dark next" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">email tech@kiksstudios.com</a>
-          <button type="button" class="btn light" data-copy="tech@kiksstudios.com">copy email</button>
+      <div class="end-sheet" data-grid-stage>
+        <img class="stage-art" src="img/bacteria-backdrop.jpg" alt="" aria-hidden="true">
+        <div class="stage-fade" aria-hidden="true"></div>
+        <canvas class="stage-canvas" aria-hidden="true"></canvas>
+        <div class="end-watermark" aria-hidden="true">deslop</div>
+        <div class="end-inner">
+          <h2>bring your repo.</h2>
+          <p>kill 99.99% slopcode. real engineers, no forms—email us for a free codebase &amp; security analysis.</p>
+          <div class="actions">
+            <a class="btn light next" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">email tech@kiksstudios.com</a>
+            <button type="button" class="btn end-ghost" data-copy="tech@kiksstudios.com">copy email</button>
+          </div>
         </div>
       </div>
     </section>
@@ -446,15 +474,6 @@
     </div>
   </footer>
 
-  <!-- Floating frosted glass bottom dock -->
-  <nav class="dock" aria-label="Quick navigation">
-    <a href="#workbench" data-dock="workbench">audit</a>
-    <a href="#rail" data-dock="rail">what we fix</a>
-    <a href="#what" data-dock="what">how we work</a>
-    <a href="#pricing" data-dock="pricing">pricing</a>
-    <a href="#contact" data-dock="contact">contact</a>
-  </nav>
-
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=44"></script>
 </body>
 </html>

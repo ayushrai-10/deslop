@@ -17,6 +17,189 @@
   }
 
   /* -------------------------------------------------------------
+     0. LUCIDE ICONS + MAGIC UI SPOTLIGHT CARDS + LIVE GITHUB API SCANNER
+     ------------------------------------------------------------- */
+  // Lucide icons
+  addEventListener('DOMContentLoaded', () => {
+    window.lucide?.createIcons?.();
+  });
+  window.lucide?.createIcons?.();
+
+  // Window mode switcher: Live GitHub Scanner vs Sample Audit
+  const panelLive = $('#panel-live');
+  const panelDemo = $('#panel-demo');
+  for (const tab of $$('[data-mode]')) {
+    tab.addEventListener('click', () => {
+      const mode = tab.dataset.mode;
+      $$('[data-mode]').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      if (panelLive) panelLive.hidden = mode !== 'live';
+      if (panelDemo) panelDemo.hidden = mode !== 'demo';
+    });
+  }
+
+  // Meaningful Live GitHub REST API Audit
+  const ghForm = $('#gh-form');
+  const ghInput = $('#gh-input');
+  const ghStatus = $('#gh-status');
+  const ghName = $('#gh-name');
+  const ghDesc = $('#gh-desc');
+  const ghLang = $('#gh-lang');
+  const ghSize = $('#gh-size');
+  const ghCut = $('#gh-cut');
+  const ghTime = $('#gh-time');
+  const ghFindings = $('#gh-findings');
+  const ghEmailCta = $('#gh-email-cta');
+
+  function parseGitHubRepo(raw) {
+    const s = raw.trim().replace(/\.git$/, '').replace(/\/+$/, '');
+    const m = s.match(/(?:github\.com\/)?([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/);
+    return m ? `${m[1]}/${m[2]}` : null;
+  }
+
+  async function scanGitHubRepo(raw) {
+    const slug = parseGitHubRepo(raw);
+    if (!slug) {
+      ghStatus.className = 'gh-status err';
+      ghStatus.textContent = 'enter a valid public github repo like owner/repo or https://github.com/owner/repo';
+      return;
+    }
+    ghInput.value = slug;
+    ghStatus.className = 'gh-status';
+    ghStatus.textContent = `inspecting ${slug}...`;
+    ghFindings.hidden = true;
+
+    try {
+      const [repoRes, langRes] = await Promise.all([
+        fetch(`https://api.github.com/repos/${slug}`, { headers: { Accept: 'application/vnd.github+json' } }),
+        fetch(`https://api.github.com/repos/${slug}/languages`, { headers: { Accept: 'application/vnd.github+json' } })
+      ]);
+      if (!repoRes.ok) {
+        throw new Error(repoRes.status === 404 ? 'repository not found (make sure it is public)' : `github api error (${repoRes.status})`);
+      }
+      const data = await repoRes.json();
+      const langs = langRes.ok ? Object.keys(await langRes.json()).slice(0, 3) : [];
+      const stackText = langs.length ? langs.join(', ') : (data.language || 'Multi-language');
+
+      const sizeKb = Number(data.size || 0);
+      const estLoc = Math.max(500, Math.round(sizeKb * 16));
+      const locLabel = estLoc >= 1000 ? `~${Math.round(estLoc / 1000).toLocaleString()}k lines` : `~${estLoc} lines`;
+      const targetCut = sizeKb > 5000 ? '45–65% smaller' : (sizeKb > 800 ? '35–55% smaller' : '25–40% smaller');
+
+      ghName.textContent = data.full_name;
+      ghDesc.textContent = data.description || 'Ready for a free senior engineering & security audit.';
+      ghLang.textContent = stackText;
+      ghSize.textContent = locLabel;
+      ghCut.textContent = targetCut;
+      ghTime.textContent = '24h audit · 1 wk fix';
+
+      ghFindings.innerHTML = `
+        <div class="gh-find warn">
+          <b>1. cut bloat &amp; duplicates</b>
+          consolidate copy-pasted ${data.language || 'app'} code and remove dead files (${targetCut}).
+        </div>
+        <div class="gh-find warn">
+          <b>2. security &amp; access audit</b>
+          check logins, permissions, leaked secrets, and vulnerable packages before launch.
+        </div>
+        <div class="gh-find ok">
+          <b>3. guardrails + warranty</b>
+          full QA safety checklist, clean rules for future AI edits, and a 14-day regression warranty.
+        </div>
+      `;
+      ghFindings.hidden = false;
+
+      const body = `Hi Deslop team,\n\nI'd like a free codebase & security analysis for our repo:\n\n- Repo: https://github.com/${data.full_name}\n- Tech stack: ${stackText}\n- Estimated size: ${locLabel}\n- Main pain points: \n\nThanks!`;
+      ghEmailCta.href = `mailto:tech@kiksstudios.com?subject=${encodeURIComponent(`Free Repo Analysis — ${data.full_name}`)}&body=${encodeURIComponent(body)}`;
+
+      ghStatus.textContent = `✓ ready — preview generated for ${data.full_name}`;
+    } catch (err) {
+      ghStatus.className = 'gh-status err';
+      ghStatus.textContent = err.message || 'could not reach github api';
+    }
+  }
+
+  /* -------------------------------------------------------------
+     HERMES-STYLE HERO SCROLL-LINKED PARALLAX + SUBTLE POINTER DEPTH
+     ------------------------------------------------------------- */
+  const heroPlate = $('#hero-plate');
+  const heroImg = $('#hero-parallax-img');
+  if (heroPlate && heroImg && !still) {
+    let hmx = 0, hmy = 0, cx = 0, cy = 0, sy = 0;
+    heroPlate.addEventListener('pointermove', (e) => {
+      const r = heroPlate.getBoundingClientRect();
+      hmx = ((e.clientX - r.left) / r.width - 0.5) * -20;
+      hmy = ((e.clientY - r.top) / r.height - 0.5) * -16;
+    }, { passive: true });
+    heroPlate.addEventListener('pointerleave', () => { hmx = 0; hmy = 0; });
+
+    const tickHero = () => {
+      const r = heroPlate.getBoundingClientRect();
+      if (r.bottom > -120 && r.top < innerHeight + 120) {
+        const targetSy = Math.min(72, Math.max(-24, window.scrollY * 0.22));
+        sy += (targetSy - sy) * 0.12;
+        cx += (hmx - cx) * 0.08;
+        cy += (hmy - cy) * 0.08;
+        const scale = 1.02 + Math.min(0.12, Math.max(0, window.scrollY / 900) * 0.12);
+        heroImg.style.transform = `translate3d(${cx.toFixed(1)}px, ${(sy + cy).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      }
+      requestAnimationFrame(tickHero);
+    };
+    requestAnimationFrame(tickHero);
+  }
+
+  /* -------------------------------------------------------------
+     HERMES-STYLE DEPTH PARALLAX & SUBTLE ZOOM ON COBALT STAGES
+     ------------------------------------------------------------- */
+  const stages = $$('[data-grid-stage]');
+  if (stages.length && !still) {
+    const grids = stages.map((el) => {
+      const art = $('.stage-art', el);
+      const state = { el, art, hover: false, mx: 0.5, my: 0.5, ax: 0, ay: 0, sc: 1 };
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        state.hover = true;
+        state.mx = (e.clientX - r.left) / Math.max(1, r.width);
+        state.my = (e.clientY - r.top) / Math.max(1, r.height);
+      }, { passive: true });
+      el.addEventListener('pointerleave', () => {
+        state.hover = false;
+        state.mx = 0.5;
+        state.my = 0.5;
+      });
+      return state;
+    });
+
+    const tickStages = () => {
+      for (const g of grids) {
+        if (!g.art) continue;
+        const r = g.el.getBoundingClientRect();
+        if (r.bottom < -120 || r.top > innerHeight + 120) continue;
+
+        const tx = g.hover ? (g.mx - 0.5) * -28 : 0;
+        const ty = g.hover ? (g.my - 0.5) * -20 : 0;
+        const tScale = g.hover ? 1.055 : 1.0;
+        const scrollDrift = ((r.top / innerHeight) - 0.5) * -24;
+
+        g.ax += (tx - g.ax) * 0.08;
+        g.ay += (ty - g.ay) * 0.08;
+        g.sc += (tScale - g.sc) * 0.08;
+
+        g.art.style.transform = `translate3d(${g.ax.toFixed(1)}px, ${(g.ay + scrollDrift).toFixed(1)}px, 0) scale(${g.sc.toFixed(3)})`;
+      }
+      requestAnimationFrame(tickStages);
+    };
+    requestAnimationFrame(tickStages);
+  }
+
+  ghForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    scanGitHubRepo(ghInput.value);
+  });
+  for (const chip of $$('[data-repo]')) {
+    chip.addEventListener('click', () => scanGitHubRepo(chip.dataset.repo));
+  }
+
+  /* -------------------------------------------------------------
      1. LIVE AUDIT WORKBENCH (Zero-code, customer-friendly impact view)
      ------------------------------------------------------------- */
   const BASE_LOC = 100400;
@@ -172,16 +355,7 @@
     }
   }
 
-  function cheerPeekBots() {
-    if (still) return;
-    $$('.peek .px-guy').forEach((bot, i) => {
-      setTimeout(() => {
-        bot.classList.remove('cheer');
-        void bot.offsetWidth;
-        bot.classList.add('cheer');
-      }, i * 85);
-    });
-  }
+  function cheerPeekBots() {}
 
   tabsEl?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-wb-id]');
@@ -247,7 +421,7 @@
   }
 
   /* -------------------------------------------------------------
-     3. DRAGGABLE SPRING STICKERS & POKEABLE PIXEL ENGINEERS
+     3. DRAGGABLE SPRING STICKERS & CLICK-TO-ZAP SPHERICAL VIRUSES
      ------------------------------------------------------------- */
   if (!still) {
     for (const el of $$('[data-sticker]')) {
@@ -279,21 +453,60 @@
     }
   }
 
-  for (const guy of $$('[data-poke]')) {
-    guy.addEventListener('click', () => {
-      guy.classList.remove('hop');
-      void guy.offsetWidth;
-      guy.classList.add('hop');
-    });
+  for (const wrap of $$('[data-zap]')) {
+    wrap.addEventListener('click', () => zapVirus(wrap));
   }
 
-  const faqGuy = $('#faq-guy');
+  // Alive dusk.bot-style blinking & cursor-tracking eyes on every virus mascot
+  const vBots = $$('.v-bot');
+  if (!still && vBots.length) {
+    // Independent natural random blinking per virus
+    for (const bot of vBots) {
+      const scheduleBlink = () => {
+        const delay = 1800 + Math.random() * 4200;
+        setTimeout(() => {
+          bot.classList.add('is-blink');
+          setTimeout(() => {
+            bot.classList.remove('is-blink');
+            scheduleBlink();
+          }, 135);
+        }, delay);
+      };
+      scheduleBlink();
+    }
+
+    // Subtle cursor-tracking eye gaze (snapped cleanly on the pixel grid)
+    if (fine) {
+      let eyeFrame = 0, px = -1, py = -1;
+      const updateEyes = () => {
+        eyeFrame = 0;
+        for (const bot of vBots) {
+          const eyes = $('.v-eyes', bot);
+          if (!eyes) continue;
+          const r = bot.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > innerHeight) continue;
+          const dx = px - (r.left + r.width / 2);
+          const dy = py - (r.top + r.height / 2);
+          const ang = Math.atan2(dy, dx);
+          const dist = Math.min(1, Math.hypot(dx, dy) / 260);
+          const ox = Math.round(Math.cos(ang) * 4 * dist);
+          const oy = Math.round(Math.sin(ang) * 3.5 * dist);
+          eyes.style.transform = `translate(${ox}px, ${oy}px)`;
+        }
+      };
+      addEventListener('pointermove', (e) => {
+        px = e.clientX;
+        py = e.clientY;
+        eyeFrame ||= requestAnimationFrame(updateEyes);
+      }, { passive: true });
+    }
+  }
+
+  const faqWrap = $('#faq-guy')?.closest('[data-zap]');
   for (const det of $$('.qs details')) {
     det.addEventListener('toggle', () => {
-      if (!det.open || !faqGuy) return;
-      faqGuy.classList.remove('hop');
-      void faqGuy.offsetWidth;
-      faqGuy.classList.add('hop');
+      if (!det.open || !faqWrap) return;
+      zapVirus(faqWrap, 900);
     });
   }
 
@@ -522,79 +735,6 @@
         if (!leftPage) showMailFallback(link.href);
       }, 450);
     });
-  }
-
-  const cta = $('.end-sheet .btn.dark');
-  if (cta && fine && !still) {
-    const NS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(NS, 'svg');
-    const line = document.createElementNS(NS, 'path');
-    const head = document.createElementNS(NS, 'path');
-    svg.setAttribute('class', 'aim');
-    svg.setAttribute('aria-hidden', 'true');
-    line.setAttribute('class', 'aim-line');
-    head.setAttribute('class', 'aim-head');
-    svg.append(line, head);
-    document.body.append(svg);
-
-    const REACH = 640, K = 0.14, DAMP = 0.7;
-    const spring = () => ({ x: 0, y: 0, vx: 0, vy: 0 });
-    const pts = { s: spring(), a: spring(), b: spring(), e: spring() };
-    let mx = -1, my = -1, show = 0, frame = 0, fresh = true;
-
-    const pull = (p, x, y) => {
-      if (fresh) { p.x = x; p.y = y; p.vx = p.vy = 0; return; }
-      p.vx = (p.vx + (x - p.x) * K) * DAMP;
-      p.vy = (p.vy + (y - p.y) * K) * DAMP;
-      p.x += p.vx;
-      p.y += p.vy;
-    };
-    const f = (n) => n.toFixed(1);
-
-    const tick = () => {
-      frame = 0;
-      const r = cta.getBoundingClientRect();
-      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      const inside = mx >= r.left - 8 && mx <= r.right + 8 && my >= r.top - 8 && my <= r.bottom + 8;
-      const d = Math.hypot(mx - cx, my - cy);
-      const edge = Math.hypot(Math.max(r.left - mx, 0, mx - r.right), Math.max(r.top - my, 0, my - r.bottom));
-      const want = (mx < 0 || inside || r.bottom < 0 || r.top > innerHeight)
-        ? 0
-        : Math.max(0, Math.min(1, (REACH - d) / 220, (edge - 36) / 140));
-
-      const side = mx < cx && cx - mx - r.width / 2 > Math.abs(my - cy) * 0.8;
-      const dir = side ? [mx < cx ? 1 : -1, 0] : [0, my < cy ? 1 : -1];
-      const ex = side ? (mx < cx ? r.left - 12 : r.right + 12) : Math.min(Math.max(mx, r.left + 24), r.right - 24);
-      const ey = side ? cy : (my < cy ? r.top - 10 : r.bottom + 10);
-      const span = Math.hypot(ex - mx, ey - my);
-      const reachIn = Math.min(Math.max(span * 0.42, 36), 210);
-      const ax = mx + (ex - mx) * 0.42;
-      const ay = my + Math.min(span * 0.28, 120) * (ey >= my ? 0.4 : 1);
-      const bx = ex - dir[0] * reachIn, by = ey - dir[1] * reachIn;
-      const lx = ax - mx, ly = ay - my, ll = Math.hypot(lx, ly) || 1;
-      pull(pts.s, mx + (lx / ll) * 16, my + (ly / ll) * 16);
-      pull(pts.a, ax, ay);
-      pull(pts.b, bx, by);
-      pull(pts.e, ex, ey);
-      fresh = false;
-      show += (want - show) * 0.16;
-
-      const { s: S, a: A, b: B, e: E } = pts;
-      line.setAttribute('d', `M${f(S.x)} ${f(S.y)}C${f(A.x)} ${f(A.y)} ${f(B.x)} ${f(B.y)} ${f(E.x)} ${f(E.y)}`);
-      const tx = E.x - B.x, ty = E.y - B.y, tl = Math.hypot(tx, ty) || 1;
-      const ux = tx / tl, uy = ty / tl, w = 0.52, h = 12;
-      const wing = (sg) => [E.x - h * (ux * Math.cos(w) + sg * uy * Math.sin(w)), E.y - h * (uy * Math.cos(w) - sg * ux * Math.sin(w))];
-      const [p1, p2] = [wing(1), wing(-1)];
-      head.setAttribute('d', `M${f(p1[0])} ${f(p1[1])}L${f(E.x)} ${f(E.y)}L${f(p2[0])} ${f(p2[1])}`);
-      svg.style.opacity = show.toFixed(3);
-      const moving = Math.abs(S.vx) + Math.abs(S.vy) + Math.abs(E.vx) + Math.abs(E.vy) > 0.05;
-      if (show > 0.01 || want > 0 || moving) frame = requestAnimationFrame(tick);
-      else fresh = true;
-    };
-    const go = () => { frame ||= requestAnimationFrame(tick); };
-    addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; go(); }, { passive: true });
-    addEventListener('scroll', go, { passive: true });
-    document.addEventListener('pointerleave', () => { mx = -1; go(); });
   }
 
   /* -------------------------------------------------------------
