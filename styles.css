@@ -105,9 +105,10 @@ html[data-debug="true"] h2 {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
 .bar-in {
   display: flex;
@@ -117,17 +118,43 @@ html[data-debug="true"] h2 {
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
-  padding: 15px 24px;
+  padding: 16px 24px;
 }
 .brand {
+  position: relative;
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  align-items: baseline;
   font-family: "Space Grotesk", var(--sans);
   font-weight: 700;
-  font-size: clamp(23px, 2.3vw, 28px);
-  line-height: 1;
-  letter-spacing: -0.045em;
+  font-size: clamp(30px, 3.2vw, 38px);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  transition: transform 0.2s var(--pop);
+}
+.brand:hover {
+  transform: translateY(-1px);
+}
+.brand-de {
+  color: var(--ink);
+}
+.brand-slop {
+  color: var(--blue);
+}
+.brand::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.24s var(--ease-out);
+}
+.brand:hover::after {
+  transform: scaleX(1);
 }
 .brand-mark { width: 26px; height: 26px; flex: none; }
 .bar nav { display: flex; align-items: center; gap: 4px; }
@@ -415,8 +442,10 @@ main.home { flex: 1; width: 100%; }
   font-weight: 450;
 }
 .hero .lede b {
-  color: var(--ink);
-  font-weight: 650;
+  color: var(--blue);
+  font-family: "Space Grotesk", var(--sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 .hero .actions {
   margin-top: 28px;
