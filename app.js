@@ -119,76 +119,72 @@
   }
 
   /* -------------------------------------------------------------
-     HERMES-STYLE HERO SCROLL-LINKED PARALLAX + SUBTLE POINTER DEPTH
+     FAULTY DUSK-STYLE SLOPBOT (EYE-TRACK + GLITCH/BUG + CLICK-TO-DESLOP)
      ------------------------------------------------------------- */
-  const heroPlate = $('#hero-plate');
-  const heroImg = $('#hero-parallax-img');
-  if (heroPlate && heroImg && !still) {
-    let hmx = 0, hmy = 0, cx = 0, cy = 0, sy = 0;
-    heroPlate.addEventListener('pointermove', (e) => {
-      const r = heroPlate.getBoundingClientRect();
-      hmx = ((e.clientX - r.left) / r.width - 0.5) * -20;
-      hmy = ((e.clientY - r.top) / r.height - 0.5) * -16;
-    }, { passive: true });
-    heroPlate.addEventListener('pointerleave', () => { hmx = 0; hmy = 0; });
+  const bots = $$('[data-slopbot]');
+  if (bots.length) {
+    const botMarkup = (tone) => `
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <!-- Slightly bent faulty antenna with spark LED -->
+        <path d="M32 14L35 6" stroke="${tone}" stroke-width="3.2" stroke-linecap="round"/>
+        <circle class="sb-led sb-spark" cx="35.5" cy="5.5" r="3.4" fill="#ff6b1a"/>
+        <!-- Side ears -->
+        <rect x="4" y="27" width="5" height="12" rx="2.5" fill="${tone}" opacity="0.85"/>
+        <rect x="55" y="27" width="5" height="12" rx="2.5" fill="${tone}" opacity="0.85"/>
+        <!-- Main rounded bot chassis -->
+        <rect x="8" y="13" width="48" height="44" rx="15" fill="${tone}"/>
+        <!-- Inner dark visor screen -->
+        <rect x="14" y="20" width="36" height="28" rx="9" fill="#0d0e14"/>
+        <!-- Subtle glitch scan bar -->
+        <rect class="sb-glitch" x="15" y="31" width="34" height="3.2" rx="1.5" fill="#ff6b1a"/>
+        <!-- Diagonal hairline crack on visor corner -->
+        <path class="sb-crack" d="M43 20.5L39 26.5L42.5 29.5L38 35" stroke="#93c5fd" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+        <!-- Tracking eyes -->
+        <g class="sb-eyes">
+          <rect class="sb-eye sb-eye-l" x="21" y="29" width="6.5" height="10" rx="3.25" fill="#ffffff"/>
+          <rect class="sb-eye sb-eye-r" x="36.5" y="29" width="6.5" height="10" rx="3.25" fill="#ff7a2f"/>
+          <!-- Healthy happy arcs shown when clicked/deslopped -->
+          <path class="sb-happy" d="M20.5 35.5C22 31.5 26 31.5 27.5 35.5" stroke="#16b364" stroke-width="3" stroke-linecap="round"/>
+          <path class="sb-happy" d="M36.5 35.5C38 31.5 42 31.5 43.5 35.5" stroke="#16b364" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- Tiny latched bug/micro-virus on top-right shoulder -->
+        <g class="sb-bug">
+          <circle cx="51" cy="14" r="5.2" fill="#16b364" stroke="#ffffff" stroke-width="1.5"/>
+          <path d="M48.5 9.2L47 6.8M53.5 9.2L55 6.8M46 14H44M58 14H56" stroke="#16b364" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="49.4" cy="13.5" r="0.9" fill="#0d0e14"/>
+          <circle cx="52.6" cy="13.5" r="0.9" fill="#0d0e14"/>
+        </g>
+      </svg>`;
 
-    const tickHero = () => {
-      const r = heroPlate.getBoundingClientRect();
-      if (r.bottom > -120 && r.top < innerHeight + 120) {
-        const targetSy = Math.min(72, Math.max(-24, window.scrollY * 0.22));
-        sy += (targetSy - sy) * 0.12;
-        cx += (hmx - cx) * 0.08;
-        cy += (hmy - cy) * 0.08;
-        const scale = 1.02 + Math.min(0.12, Math.max(0, window.scrollY / 900) * 0.12);
-        heroImg.style.transform = `translate3d(${cx.toFixed(1)}px, ${(sy + cy).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-      }
-      requestAnimationFrame(tickHero);
-    };
-    requestAnimationFrame(tickHero);
-  }
-
-  /* -------------------------------------------------------------
-     HERMES-STYLE DEPTH PARALLAX & SUBTLE ZOOM ON COBALT STAGES
-     ------------------------------------------------------------- */
-  const stages = $$('[data-grid-stage]');
-  if (stages.length && !still) {
-    const grids = stages.map((el) => {
-      const art = $('.stage-art', el);
-      const state = { el, art, hover: false, mx: 0.5, my: 0.5, ax: 0, ay: 0, sc: 1 };
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        state.hover = true;
-        state.mx = (e.clientX - r.left) / Math.max(1, r.width);
-        state.my = (e.clientY - r.top) / Math.max(1, r.height);
-      }, { passive: true });
-      el.addEventListener('pointerleave', () => {
-        state.hover = false;
-        state.mx = 0.5;
-        state.my = 0.5;
+    for (const bot of bots) {
+      bot.innerHTML = botMarkup(bot.dataset.tone || '#18181f');
+      let popTimer = 0;
+      bot.addEventListener('click', () => {
+        const fixed = bot.classList.toggle('is-fixed');
+        clearTimeout(popTimer);
+        if (fixed) {
+          bot.classList.add('show-pop');
+          popTimer = setTimeout(() => bot.classList.remove('show-pop'), 1600);
+        } else {
+          bot.classList.remove('show-pop');
+        }
       });
-      return state;
-    });
+    }
 
-    const tickStages = () => {
-      for (const g of grids) {
-        if (!g.art) continue;
-        const r = g.el.getBoundingClientRect();
-        if (r.bottom < -120 || r.top > innerHeight + 120) continue;
-
-        const tx = g.hover ? (g.mx - 0.5) * -28 : 0;
-        const ty = g.hover ? (g.my - 0.5) * -20 : 0;
-        const tScale = g.hover ? 1.055 : 1.0;
-        const scrollDrift = ((r.top / innerHeight) - 0.5) * -24;
-
-        g.ax += (tx - g.ax) * 0.08;
-        g.ay += (ty - g.ay) * 0.08;
-        g.sc += (tScale - g.sc) * 0.08;
-
-        g.art.style.transform = `translate3d(${g.ax.toFixed(1)}px, ${(g.ay + scrollDrift).toFixed(1)}px, 0) scale(${g.sc.toFixed(3)})`;
-      }
-      requestAnimationFrame(tickStages);
-    };
-    requestAnimationFrame(tickStages);
+    if (fine && !still) {
+      addEventListener('pointermove', (e) => {
+        for (const bot of bots) {
+          const r = bot.getBoundingClientRect();
+          if (r.bottom < -40 || r.top > innerHeight + 40) continue;
+          const dx = e.clientX - (r.left + r.width / 2);
+          const dy = e.clientY - (r.top + r.height / 2);
+          const dist = Math.hypot(dx, dy) || 1;
+          const pull = Math.min(3.2, dist / 95);
+          bot.style.setProperty('--ex', `${((dx / dist) * pull).toFixed(2)}px`);
+          bot.style.setProperty('--ey', `${((dy / dist) * pull).toFixed(2)}px`);
+        }
+      }, { passive: true });
+    }
   }
 
   ghForm?.addEventListener('submit', (e) => {

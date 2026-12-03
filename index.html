@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-  <link rel="stylesheet" href="styles.css?v=44">
+  <link rel="stylesheet" href="styles.css?v=45">
 </head>
 <body>
 
@@ -24,42 +24,35 @@
 
   <main id="top" class="home">
 
-    <!-- HERO (Left headline + Right Hermes-style scroll-parallax bacteria art plate) -->
+    <!-- HERO (Centered dusk.bot Craft + Interactive Faulty SlopBot) -->
     <section class="hero" id="hero">
-      <div class="hero-copy">
-        <h1>
-          kill 99.99%
-          <span class="virus-wrap">
-            <img class="h-mark hero-real-virus" id="hero-virus" src="img/virus-emerald.png" alt="slopcode bacteria" width="110" height="110">
-          </span>
-          slopcode
-        </h1>
+      <h1>
+        kill 99.99%
+        <button type="button" class="slopbot hero-bot" data-slopbot data-tone="#18181f" aria-label="Click to deslop the glitched bot" title="click to deslop"></button>
+        slopcode
+      </h1>
 
-        <p class="lede">
-          <b>deslop</b> is a group of senior engineers who refactor, audit, and secure vibecoded codebases—in one focused week.
-        </p>
+      <p class="lede">
+        <b>deslop</b> is a group of senior engineers who refactor, audit, and secure vibecoded codebases—in one focused week.
+      </p>
 
-        <div class="actions">
-          <a class="btn dark next" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">free repo analysis</a>
-          <a class="btn" href="#workbench">see live audit</a>
-        </div>
-
-        <p class="hint">free audit first · fixed quote · pay only for what we hit</p>
+      <div class="actions">
+        <a class="btn dark next" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">free repo analysis</a>
+        <a class="btn" href="#workbench">see live audit</a>
       </div>
 
-      <div class="hero-plate" id="hero-plate" aria-hidden="true">
-        <img class="hero-plate-img" id="hero-parallax-img" src="img/bacteria-backdrop.jpg" alt="">
-        <div class="hero-plate-vignette"></div>
-      </div>
+      <p class="hint">free audit first · fixed quote · pay only for what we hit</p>
     </section>
 
-    <!-- LIVE AUDIT WORKBENCH (Maximalistic Cobalt Halftone Bacteria Backdrop + Interactive Parallax) -->
+    <!-- LIVE AUDIT WORKBENCH (Clean Bright dusk.bot Frame + Peeking Faulty Bots) -->
     <section id="workbench" class="hero-stage" aria-label="Interactive codebase audit">
-      <div class="stage" data-grid-stage>
-        <img class="stage-art" src="img/bacteria-backdrop.jpg" alt="" aria-hidden="true">
-        <div class="stage-fade" aria-hidden="true"></div>
-        <canvas class="stage-canvas" aria-hidden="true"></canvas>
+      <div class="stage">
         <div class="win-wrap">
+          <div class="peek">
+            <button type="button" class="slopbot" data-slopbot data-tone="#2563eb" aria-label="Click to deslop bot 1" title="click to deslop"></button>
+            <button type="button" class="slopbot" data-slopbot data-tone="#18181f" aria-label="Click to deslop bot 2" title="click to deslop"></button>
+            <button type="button" class="slopbot" data-slopbot data-tone="#4f46e5" aria-label="Click to deslop bot 3" title="click to deslop"></button>
+          </div>
           <div class="win">
             <div class="win-bar">
               <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -270,27 +263,108 @@
 
       <div class="moments">
         <article class="moment spotlight">
-          <div class="card-ic"><i data-lucide="shield-alert"></i></div>
-          <h3>free code &amp; security audit</h3>
-          <p>we map duplication, auth flaws, exposed secrets, and dead code—then give you an honest yes or no.</p>
+          <div>
+            <h3>free code &amp; security audit</h3>
+            <p>we map duplication, auth flaws, exposed secrets, and dead code—then give you an honest yes or no.</p>
+          </div>
+          <div class="fig" data-play="scan">
+            <div class="fig-head">
+              <b>live security scan</b>
+              <button type="button" class="chip-btn" data-take aria-pressed="false">take the mouse</button>
+            </div>
+            <ul class="scan-list">
+              <li class="hot"><span>auth/admin.ts</span><span class="verdict">missing role check</span></li>
+              <li><span>utils/dates ×14</span><span class="verdict">14× duplicated</span></li>
+              <li><span>db/queries.ts</span><span class="verdict">unsafe input</span></li>
+            </ul>
+            <div class="ptr" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 2l5.2 13 2.1-4.8L14 8 2 2z" fill="#2563eb" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              <b>engineer</b>
+            </div>
+          </div>
         </article>
 
         <article class="moment spotlight">
-          <div class="card-ic"><i data-lucide="lock"></i></div>
-          <h3>guardrails that stick</h3>
-          <p>you keep CLAUDE.md, lint rules, SAST scans, and CI gates so slop and vulnerabilities stay out.</p>
+          <div>
+            <h3>guardrails that stick</h3>
+            <p>you keep CLAUDE.md, lint rules, SAST scans, and CI gates so slop and vulnerabilities stay out.</p>
+          </div>
+          <div class="fig">
+            <div class="fig-head">
+              <b>repo guardrails</b>
+              <span class="live" id="guard-status">4 / 4 active</span>
+            </div>
+            <ul class="rows" id="guard-list">
+              <li>
+                <div><b>CLAUDE.md architecture rules</b><span>blocks duplicate helpers</span></div>
+                <button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Toggle CLAUDE.md rules"><i></i></button>
+              </li>
+              <li>
+                <div><b>SAST &amp; secret scanning</b><span>catches leaked keys pre-merge</span></div>
+                <button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Toggle SAST scan"><i></i></button>
+              </li>
+              <li>
+                <div><b>CI lint + strict types</b><span>rejects dead code &amp; any-casts</span></div>
+                <button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Toggle CI lint"><i></i></button>
+              </li>
+              <li>
+                <div><b>dependency audit</b><span>flags vulnerable packages</span></div>
+                <button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Toggle dependency audit"><i></i></button>
+              </li>
+            </ul>
+          </div>
         </article>
 
         <article class="moment spotlight">
-          <div class="card-ic"><i data-lucide="check-circle-2"></i></div>
-          <h3>screen-by-screen QA safety net</h3>
-          <p>we write out every screen, endpoint, and auth check with you before touching code.</p>
+          <div>
+            <h3>screen-by-screen QA safety net</h3>
+            <p>we write out every screen, endpoint, and auth check with you before touching code.</p>
+          </div>
+          <div class="fig">
+            <div class="fig-head">
+              <b>shared QA checklist</b>
+              <span class="live">signed off</span>
+            </div>
+            <ul class="notes">
+              <li>
+                <p>checkout + webhook updates user plan cleanly</p>
+                <div class="meta">verified · billing flow</div>
+              </li>
+              <li class="new">
+                <p><span data-note>admin routes reject non-admin tokens</span></p>
+                <div class="meta" data-note-foot>click to test editing</div>
+                <button type="button" class="chip-btn" data-edit>edit</button>
+              </li>
+            </ul>
+          </div>
         </article>
 
         <article class="moment spotlight">
-          <div class="card-ic"><i data-lucide="git-pull-request"></i></div>
-          <h3>agents on a short leash</h3>
-          <p>we use Claude Code too—reviewed by senior engineers on every diff. the agent doesn’t get a vote.</p>
+          <div>
+            <h3>agents on a short leash</h3>
+            <p>we use Claude Code too—reviewed by senior engineers on every diff. the agent doesn’t get a vote.</p>
+          </div>
+          <div class="fig">
+            <div class="fig-head">
+              <b>PR #418 · auth &amp; cleanup</b>
+              <span class="live">-54% lines</span>
+            </div>
+            <div class="said">
+              <button type="button" class="slopbot" data-slopbot data-tone="#2563eb" style="width:30px;height:30px" aria-label="Click to deslop bot"></button>
+              <div>
+                <div class="who"><b>lead engineer</b><time>2m ago</time></div>
+                <p><span class="at">@founder</span> collapsed 14 date helpers into 1 and locked down admin auth.</p>
+                <button type="button" class="react-btn" data-react>✓ <span data-count>3</span></button>
+              </div>
+            </div>
+            <div class="said">
+              <div class="card-ic" style="width:30px;height:30px;margin:0;border-radius:9px"><i data-lucide="shield-check" style="width:15px;height:15px"></i></div>
+              <div>
+                <div class="who"><b>appsec pass</b><time>just now</time></div>
+                <p>0 critical findings · all 48 QA checks green.</p>
+              </div>
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -415,6 +489,7 @@
       <div class="faq-side">
         <h2>questions.</h2>
         <p>straight answers. no sales funnel.</p>
+        <button type="button" class="slopbot faq-bot" data-slopbot data-tone="#18181f" aria-label="Click to deslop FAQ bot" title="click to deslop"></button>
       </div>
 
       <div class="qs">
@@ -447,12 +522,9 @@
 
     <div class="grid-line" aria-hidden="true"></div>
 
-    <!-- INTERACTIVE CLOSING CTA SHEET (Nous-inspired Cobalt Halftone Bacteria + Oversized Watermark) -->
+    <!-- CLEAN EDITORIAL CLOSING CTA SHEET -->
     <section id="contact" class="wrap section-gap" data-reveal>
-      <div class="end-sheet" data-grid-stage>
-        <img class="stage-art" src="img/bacteria-backdrop.jpg" alt="" aria-hidden="true">
-        <div class="stage-fade" aria-hidden="true"></div>
-        <canvas class="stage-canvas" aria-hidden="true"></canvas>
+      <div class="end-sheet">
         <div class="end-watermark" aria-hidden="true">deslop</div>
         <div class="end-inner">
           <h2>bring your repo.</h2>
@@ -474,6 +546,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=44"></script>
+  <script src="app.js?v=45"></script>
 </body>
 </html>
