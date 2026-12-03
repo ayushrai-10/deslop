@@ -2,6 +2,10 @@
 
 Interactive, anti-slop landing page for a group of senior engineers who refactor, audit, and harden vibecoded codebases.
 
+## Live Site
+
+https://ayushrai-10.github.io/slopfix/
+
 ## Run locally
 
 ```bash
