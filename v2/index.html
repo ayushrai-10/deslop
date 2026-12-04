@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>deslop — kill 99.99% slopcode</title>
+  <meta name="description" content="Kill 99.99% slopcode. A group of senior engineers who refactor, audit, and harden AI-generated codebases.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=58">
+</head>
+<body>
+
+  <header class="bar">
+    <div class="bar-in">
+      <a class="brand" href="#top">
+        <span>deslop</span>
+      </a>
+      <a class="btn dark bar-cta" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">free analysis</a>
+    </div>
+  </header>
+
+  <main id="top" class="home">
+
+    <!-- HERO (Centered dusk.bot Craft + Interactive Faulty SlopBot) -->
+    <section class="hero" id="hero">
+      <h1>
+        kill 99.99%
+        <button type="button" class="slopbot hero-bot" data-slopbot data-tone="#18181f" aria-label="Click to deslop the glitched bot" title="click to deslop"></button>
+        slopcode
+      </h1>
+
+      <p class="lede">
+        <b>deslop</b> is a group of senior engineers who refactor, audit, and secure vibecoded codebases—in one focused week.
+      </p>
+
+      <div class="actions">
+        <a class="btn dark next" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">free repo analysis</a>
+        <a class="btn" href="#workbench">see live audit</a>
+      </div>
+
+      <p class="hint">free audit first · fixed quote · pay only for what we hit</p>
+    </section>
+
+    <!-- LIVE AUDIT WORKBENCH (Colorful Interactive Service-Showcase Stage + Peeking Faulty Bots) -->
+    <section id="workbench" class="hero-stage" aria-label="Interactive codebase audit">
+      <div class="stage color-stage" data-service-stage data-theme="bloat">
+        <div class="win-wrap">
+          <div class="peek">
+            <button type="button" class="slopbot" data-slopbot data-tone="#2563eb" aria-label="Click to deslop bot 1" title="click to deslop"></button>
+            <button type="button" class="slopbot" data-slopbot data-tone="#18181f" aria-label="Click to deslop bot 2" title="click to deslop"></button>
+            <button type="button" class="slopbot" data-slopbot data-tone="#4f46e5" aria-label="Click to deslop bot 3" title="click to deslop"></button>
+          </div>
+          <div class="win">
+            <div class="win-bar">
+              <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="win-title">deslop-audit</div>
+              <div class="win-tabs" role="tablist" aria-label="Audit mode">
+                <button type="button" class="win-tab" role="tab" aria-selected="true" data-mode="live">check your repo</button>
+                <button type="button" class="win-tab" role="tab" aria-selected="false" data-mode="demo">before &amp; after</button>
+              </div>
+            </div>
+
+            <!-- Mode 1: Meaningful Live GitHub Audit -->
+            <div class="gh-panel" id="panel-live">
+              <form class="gh-form" id="gh-form">
+                <div class="gh-input-wrap">
+                  <i data-lucide="github" class="ic"></i>
+                  <input type="text" id="gh-input" class="gh-input" placeholder="paste any public github repo (e.g. owner/repo)" autocomplete="off" spellcheck="false">
+                </div>
+                <button type="submit" class="btn dark gh-submit" id="gh-submit">
+                  <i data-lucide="search" class="ic"></i>
+                  <span>run audit</span>
+                </button>
+              </form>
+
+              <div class="gh-presets">
+                <span>try:</span>
+                <button type="button" class="gh-chip" data-repo="ayushrai-10/slopfix">ayushrai-10/slopfix</button>
+                <button type="button" class="gh-chip" data-repo="shadcn-ui/ui">shadcn-ui/ui</button>
+                <button type="button" class="gh-chip" data-repo="calcom/cal.com">calcom/cal.com</button>
+              </div>
+
+              <div class="gh-status" id="gh-status" aria-live="polite"></div>
+
+              <div class="gh-result" id="gh-result">
+                <div class="gh-repo-head">
+                  <div>
+                    <b id="gh-name">see what a 1-week deslop covers for your repo</b>
+                    <p id="gh-desc">paste a public github link above to inspect your stack, estimated codebase size, and a plain-english cleanup plan.</p>
+                  </div>
+                  <a class="btn dark next" id="gh-email-cta" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">request free audit</a>
+                </div>
+
+                <div class="gh-metrics" id="gh-metrics">
+                  <div class="gh-stat spotlight">
+                    <i data-lucide="code-2" class="ic"></i>
+                    <span class="gh-stat-lbl">tech stack</span>
+                    <b id="gh-lang">—</b>
+                  </div>
+                  <div class="gh-stat spotlight">
+                    <i data-lucide="file-code" class="ic"></i>
+                    <span class="gh-stat-lbl">estimated size</span>
+                    <b id="gh-size">—</b>
+                  </div>
+                  <div class="gh-stat spotlight">
+                    <i data-lucide="scissors" class="ic"></i>
+                    <span class="gh-stat-lbl">expected bloat cut</span>
+                    <b id="gh-cut">—</b>
+                  </div>
+                  <div class="gh-stat spotlight">
+                    <i data-lucide="clock" class="ic"></i>
+                    <span class="gh-stat-lbl">turnaround</span>
+                    <b id="gh-time">24h audit · 1 wk fix</b>
+                  </div>
+                </div>
+
+                <div class="gh-findings" id="gh-findings" hidden></div>
+              </div>
+            </div>
+
+            <!-- Mode 2: Interactive Before / After Sample Audit -->
+            <div class="wb" id="panel-demo" hidden>
+              <aside class="wb-side">
+                <ul class="wb-list" role="tablist" aria-label="Audit findings" id="wb-tabs"></ul>
+
+                <div class="wb-meter">
+                  <div class="wb-meter-top">
+                    <span>scc lines</span>
+                    <span id="wb-pct">0% cut</span>
+                  </div>
+                  <div class="wb-meter-num" id="wb-loc">100,400</div>
+                  <div class="wb-meter-sub" id="wb-target">target: 35,000 (-65%)</div>
+                  <div class="wb-bar-track">
+                    <div class="wb-bar-fill" id="wb-bar" style="width: 100%"></div>
+                  </div>
+                </div>
+              </aside>
+
+              <div class="wb-main">
+                <div class="wb-head">
+                  <h3 id="wb-title">security &amp; access holes</h3>
+                  <div class="wb-controls">
+                    <button type="button" class="wb-action secondary" id="wb-all">deslop all</button>
+                    <button type="button" class="wb-action" id="wb-toggle">fix this</button>
+                  </div>
+                </div>
+
+                <div class="wb-body">
+                  <p class="wb-desc" id="wb-desc"></p>
+                  <div class="impact-grid" id="wb-impact"></div>
+                  <div class="impact-pills" id="wb-pills"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-showcase" role="group" aria-label="Hover to preview deslop services">
+            <div class="stage-pills">
+              <button type="button" class="stage-pill is-on" data-svc="bloat" data-copy-line="we remove copy-pasted helpers &amp; dead files — typically 40–65% fewer lines.">cut bloat</button>
+              <button type="button" class="stage-pill" data-svc="security" data-copy-line="we patch broken auth, leaked keys, SQLi &amp; risky dependencies before launch.">patch security</button>
+              <button type="button" class="stage-pill" data-svc="perf" data-copy-line="we fix slow queries, memory leaks &amp; brittle screens so you ship 3× faster.">speed up app</button>
+              <button type="button" class="stage-pill" data-svc="guardrails" data-copy-line="we install CLAUDE.md, SAST &amp; CI gates so future AI edits stay clean.">lock guardrails</button>
+            </div>
+            <p class="stage-readout" data-svc-out>we remove copy-pasted helpers &amp; dead files — typically 40–65% fewer lines.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-line" aria-hidden="true"></div>
+
+    <!-- RAUNO-STYLE BRIGHT HORIZONTAL SCROLL SHOWCASE RAIL -->
+    <section id="rail" class="rail-sec section-gap" data-reveal>
+      <div class="wrap rail-head">
+        <div>
+          <h2>everything we audit &amp; fix.</h2>
+        </div>
+        <div class="rail-nav">
+          <button type="button" class="rail-btn" id="rail-prev" aria-label="Scroll left">←</button>
+          <button type="button" class="rail-btn" id="rail-next" aria-label="Scroll right">→</button>
+        </div>
+      </div>
+
+      <div class="rail-track" id="rail-track">
+        <article class="rail-card spotlight">
+          <div>
+            <div class="rail-top">
+              <div class="card-ic"><i data-lucide="scissors"></i></div>
+              <span class="rail-num">01</span>
+            </div>
+            <h3>cut copy-paste bloat</h3>
+            <p>we remove duplicated code and dead files so your app is lean and easy to change.</p>
+          </div>
+          <div class="rail-foot">
+            <span>smaller codebase</span>
+          </div>
+        </article>
+
+        <article class="rail-card spotlight">
+          <div>
+            <div class="rail-top">
+              <div class="card-ic"><i data-lucide="shield-check"></i></div>
+              <span class="rail-num">02</span>
+            </div>
+            <h3>fix security holes</h3>
+            <p>we patch broken logins, leaked keys, and hidden vulnerabilities before launch.</p>
+          </div>
+          <div class="rail-foot">
+            <span>safe for users</span>
+          </div>
+        </article>
+
+        <article class="rail-card spotlight">
+          <div>
+            <div class="rail-top">
+              <div class="card-ic"><i data-lucide="gauge"></i></div>
+              <span class="rail-num">03</span>
+            </div>
+            <h3>make it fast &amp; stable</h3>
+            <p>we fix slow screens, memory leaks, and fragile logic that breaks on every update.</p>
+          </div>
+          <div class="rail-foot">
+            <span>ship 3× faster</span>
+          </div>
+        </article>
+
+        <article class="rail-card spotlight">
+          <div>
+            <div class="rail-top">
+              <div class="card-ic"><i data-lucide="lock"></i></div>
+              <span class="rail-num">04</span>
+            </div>
+            <h3>keep slop out</h3>
+            <p>we set up clear rules and automatic checks so future AI edits stay clean.</p>
+          </div>
+          <div class="rail-foot">
+            <span>14-day warranty</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="rail-prog-wrap">
+        <div class="rail-prog-track"><div class="rail-prog-fill" id="rail-prog"></div></div>
+      </div>
+    </section>
+
+    <div class="grid-line" aria-hidden="true"></div>
+
+    <!-- BIG STATEMENT WITH DRAGGABLE SPRING STICKERS -->
+    <section class="wrap section-gap" data-reveal>
+      <h2 class="vh">what deslop is</h2>
+      <p class="statement">
+        ai agents ship fast, then leave behind
+        <span class="stk" data-sticker>14 date utils</span>
+        and silent
+        <span class="stk pink" data-sticker>security bugs</span>.
+        we kill 99.99% slopcode, patch the holes, and hand back a repo run by
+        <span class="stk sky" data-sticker>real engineers</span>.
+      </p>
+    </section>
+
+    <div class="grid-line" aria-hidden="true"></div>
+
+    <!-- PRICING -->
+    <section id="pricing" class="wrap pricing section-gap" data-reveal>
+      <div class="head">
+        <h2>one week. senior engineers. pay for results.</h2>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3>free analysis</h3>
+          <p class="why">we inspect your repo for bloat and security gaps, then give you a straight verdict.</p>
+          <div class="plan-price">
+            <span class="amt">free</span>
+            <span class="per">no commitment</span>
+          </div>
+          <ul class="has">
+            <li>slop &amp; duplication report</li>
+            <li>initial vulnerability scan</li>
+            <li>committed scc reduction target</li>
+          </ul>
+          <div class="plan-cta-wrap">
+            <a class="btn light" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">book free analysis</a>
+          </div>
+        </article>
+
+        <article class="plan featured">
+          <span class="plan-badge">core sprint</span>
+          <h3>one-week deslop</h3>
+          <p class="why">a group of senior engineers, five focused days, pay proportional to target hit.</p>
+          <div class="plan-price">
+            <span class="amt">fixed</span>
+            <span class="per">quoted up front · proportional</span>
+          </div>
+          <ul class="has">
+            <li>full refactor + dead-code removal</li>
+            <li>security audit &amp; vulnerability fixes</li>
+            <li>QA checklist + CLAUDE.md + CI gates</li>
+            <li>two-week free warranty</li>
+          </ul>
+          <div class="plan-cta-wrap">
+            <a class="btn dark next" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">talk to us</a>
+          </div>
+        </article>
+
+        <article class="plan">
+          <h3>two-week warranty</h3>
+          <p class="why">included free. if anything that worked before regresses, we fix it immediately.</p>
+          <div class="plan-price">
+            <span class="amt">included</span>
+            <span class="per">14 days</span>
+          </div>
+          <ul class="has">
+            <li>backed by your QA checklist</li>
+            <li>handled by the same engineers</li>
+            <li>no retainer or lock-in</li>
+          </ul>
+          <div class="plan-cta-wrap">
+            <a class="btn light" href="#faq">how it works</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="grid-line" aria-hidden="true"></div>
+
+    <!-- TEAM ("we are not agents") -->
+    <section id="team" class="wrap team-sec section-gap">
+      <div class="head split" data-reveal>
+        <h2>we are not agents.</h2>
+        <p>a group of senior engineers who read your whole codebase, hunt down vulnerabilities, and take responsibility for every commit.</p>
+      </div>
+
+      <ul class="team-grid">
+        <li class="team-member spotlight">
+          <div class="member-top">
+            <div class="member-avatar"><i data-lucide="layers"></i></div>
+            <div>
+              <b>Architecture &amp; Refactor</b>
+              <span>Staff Systems Engineers</span>
+            </div>
+          </div>
+          <p>unwinds duplicated modules, replaces brittle hand-rolled frameworks, and sets your reduction target.</p>
+        </li>
+
+        <li class="team-member spotlight">
+          <div class="member-top">
+            <div class="member-avatar"><i data-lucide="shield-check"></i></div>
+            <div>
+              <b>Security &amp; Vulnerabilities</b>
+              <span>AppSec Specialists</span>
+            </div>
+          </div>
+          <p>audits auth, access control, SQLi/XSS, leaked secrets, and vulnerable dependencies—then patches them cleanly.</p>
+        </li>
+
+        <li class="team-member spotlight">
+          <div class="member-top">
+            <div class="member-avatar"><i data-lucide="zap"></i></div>
+            <div>
+              <b>Perf &amp; CI Guardrails</b>
+              <span>Production Engineers</span>
+            </div>
+          </div>
+          <p>fixes N+1 queries, memory leaks, and race conditions—and locks in CLAUDE.md, SAST, and CI checks.</p>
+        </li>
+      </ul>
+    </section>
+
+    <div class="grid-line" aria-hidden="true"></div>
+
+    <!-- FAQ -->
+    <section id="faq" class="wrap faq section-gap" data-reveal>
+      <div class="faq-side">
+        <h2>questions.</h2>
+        <p>straight answers. no sales funnel.</p>
+      </div>
+
+      <div class="qs">
+        <details open>
+          <summary>what security issues do you audit and fix?<span class="plus">+</span></summary>
+          <p>broken logins and permissions, exposed secrets, unsafe database queries, and vulnerable packages. we find them, patch them, and add automatic checks so they stay fixed.</p>
+        </details>
+
+        <details>
+          <summary>what if you miss the reduction target?<span class="plus">+</span></summary>
+          <p>you pay strictly in proportion to what we hit. promised 50% and delivered 20%? you pay only 40% of the agreed fee. hit or beat it, you pay the full agreed fee.</p>
+        </details>
+
+        <details>
+          <summary>do you use AI tools yourselves?<span class="plus">+</span></summary>
+          <p>yes, on a very short leash. senior engineers design the architecture, review every change, and run the security audit—the agent doesn’t get a vote.</p>
+        </details>
+
+        <details>
+          <summary>what do we keep afterward?<span class="plus">+</span></summary>
+          <p>everything: the smaller, hardened codebase, the QA &amp; security checklists, automatic guardrails for future AI edits, and two weeks of free regression warranty.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="grid-line" aria-hidden="true"></div>
+
+    <!-- CLOSING CTA SHEET (Clean Solid Sky Blue + Spring Arrow) -->
+    <section id="contact" class="wrap section-gap" data-reveal>
+      <div class="end-sheet" data-theme="audit">
+        <div class="end-inner">
+          <h2>bring your repo.</h2>
+          <p>kill 99.99% slopcode. real engineers, no forms—email us for a free codebase &amp; security analysis.</p>
+          <div class="actions">
+            <a class="btn dark next" href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">email tech@kiksstudios.com</a>
+            <button type="button" class="btn end-ghost" data-copy="tech@kiksstudios.com">copy email</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <span>deslop · kill 99.99% slopcode · no cookies. no tracking.</span>
+      <a href="mailto:tech@kiksstudios.com?subject=Free%20Repo%20Analysis%20%E2%80%94%20Deslop&body=Hi%20Deslop%20team%2C%0A%0AI%27d%20like%20to%20request%20a%20free%20codebase%20%26%20security%20analysis.%0A%0A-%20Repo%20%2F%20Project%20name%3A%20%0A-%20Tech%20stack%3A%20%0A-%20Main%20pain%20points%20(bloat%2C%20bugs%2C%20security)%3A%20%0A-%20Best%20time%20to%20chat%3A%20%0A%0AThanks!">tech@kiksstudios.com</a>
+    </div>
+  </footer>
+
+  <script src="app.js?v=58"></script>
+</body>
+</html>
