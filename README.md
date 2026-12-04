@@ -4,7 +4,7 @@ Interactive website for a group of senior engineers who refactor, audit, and har
 
 ## Live Site
 
-https://ayushrai-10.github.io/slopfix/
+https://ayushrai-10.github.io/deslop/
 
 ## Run locally
 

@@ -1,6 +1,4 @@
-/* slopfix — Joyful, bright, interactive craft:
-   dusk.bot's playful warmth & micro-interactions + Rauno's bright color-block sheets,
-   horizontal scroll rail, dashed gridlines, floating glass dock & wireframe mode. */
+/* deslop — kill 99.99% slopcode */
 
 @font-face {
   font-family: "Allo";
@@ -19,7 +17,7 @@
   --ink-2: #44444d;
   --ink-3: #686873;
 
-  /* Bright joyful palette (Rauno signal colors + clean pastels) */
+  /* Palette */
   --yellow: #ffef00;
   --blue: #2563eb;
   --orange: #ff6b1a;
@@ -65,7 +63,7 @@ button { font-family: inherit; }
   clip-path: inset(50%); white-space: nowrap;
 }
 
-/* ---------- Rauno Wireframe Blueprint Mode ---------- */
+/* ---------- Wireframe Mode ---------- */
 html[data-debug="true"] .stage,
 html[data-debug="true"] .win,
 html[data-debug="true"] .moment,
@@ -88,7 +86,7 @@ html[data-debug="true"] h2 {
   -webkit-text-stroke: 1px #131316;
 }
 
-/* ---------- Rauno Dashed Fading Gridline ---------- */
+/* ---------- Dashed Fading Gridline ---------- */
 .grid-line {
   width: 100%;
   max-width: 1160px;
@@ -245,7 +243,7 @@ main.home { flex: 1; width: 100%; }
 .btn.next:hover::after { transform: translateX(3px); }
 .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
-/* ---------- Faulty Dusk-Style SlopBot (Eye-Track + Blink + Glitch/Bug + Click-to-Fix) ---------- */
+/* ---------- Interactive Faulty SlopBot (Eye-Track + Blink + Glitch + Click-to-Fix) ---------- */
 .slopbot {
   position: relative;
   display: inline-flex;
@@ -377,7 +375,7 @@ main.home { flex: 1; width: 100%; }
   62%, 68% { opacity: 0.15; }
 }
 
-/* ---------- Clean Handcrafted Editorial Hero (dusk.bot Centered Craft) ---------- */
+/* ---------- Editorial Hero ---------- */
 .bar-cta {
   min-height: 38px;
   padding: 0 16px;
@@ -429,7 +427,7 @@ main.home { flex: 1; width: 100%; }
   margin: 18px 0 0;
 }
 
-/* ---------- Live Audit Stage (Clean Bright dusk.bot Frame + Peeking Faulty Bots) ---------- */
+/* ---------- Live Audit Stage ---------- */
 .hero-stage {
   max-width: 1200px;
   margin: 44px auto 0;
@@ -749,7 +747,7 @@ main.home { flex: 1; width: 100%; }
   .impact-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- Rauno-Inspired Bright Horizontal Scroll Showcase Rail ---------- */
+/* ---------- Services Grid / Scroll Rail ---------- */
 .rail-sec { overflow-x: clip; }
 .rail-head {
   display: flex;
@@ -1287,7 +1285,7 @@ main.home { flex: 1; width: 100%; }
 .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
 .foot-links a:hover { color: var(--ink); }
 
-/* ---------- Rauno Floating Frosted Glass Bottom Dock ---------- */
+/* ---------- Floating Frosted Glass Bottom Dock ---------- */
 .dock {
   position: fixed;
   left: 50%;

@@ -119,7 +119,7 @@
   }
 
   /* -------------------------------------------------------------
-     FAULTY DUSK-STYLE SLOPBOT (EYE-TRACK + GLITCH/BUG + CLICK-TO-DESLOP)
+     FAULTY SLOPBOT (EYE-TRACK + GLITCH/BUG + CLICK-TO-DESLOP)
      ------------------------------------------------------------- */
   const bots = $$('[data-slopbot]');
   if (bots.length) {
@@ -395,7 +395,7 @@
   if (tabsEl) renderWorkbench();
 
   /* -------------------------------------------------------------
-     2. RAUNO-STYLE HORIZONTAL SCROLL RAIL (Drag + Buttons + Progress)
+     2. SERVICES RAIL (Drag + Buttons + Progress)
      ------------------------------------------------------------- */
   const track = $('#rail-track');
   const prog = $('#rail-prog');
@@ -474,7 +474,7 @@
     wrap.addEventListener('click', () => zapVirus(wrap));
   }
 
-  // Alive dusk.bot-style blinking & cursor-tracking eyes on every virus mascot
+  // Blinking & cursor-tracking eyes on mascots
   const vBots = $$('.v-bot');
   if (!still && vBots.length) {
     // Independent natural random blinking per virus
